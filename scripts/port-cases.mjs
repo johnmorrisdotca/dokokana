@@ -39,12 +39,13 @@ const names = [
   { text: "伊藤 文子", reading: "いとう ふみこ" },
   { text: "楠原 千秋", reading: "くすはら ちあき" },
   { text: "九里 亜蓮", reading: "くり あれん" },
+  { text: "今岡 真訪", reading: "いまおか まほう" },
 ];
 const asked = [
   "tanaka", "たなか", "タナカ", "田中", "tanka", "tanak", "masami tanaka", "tanaka masami", "たなかm", "tasuku", "satoh",
   "高橋", "takahasi", "simizu sho", "shimizu shou", "honma junnichi", "homma", "ono", "oono", "smith john", "yamada tarou",
   "yamdaa", "takahahsi naoko", "tnakama", "tanakmas", "はなこよしの", "hanako yoshino", "吉田", "jane doe", "doe, jane",
-  "すみすじょん", "くりはらし", "かな", "kanna", "kuri allen", "ito umiko", "kusuhara chziaki", "|", "nozo", "az", "zzzzzz", "ばばば", "",
+  "すみすじょん", "imaoka makoto", "いまおかまこと", "くりはらし", "かな", "kanna", "kuri allen", "ito umiko", "kusuhara chziaki", "|", "nozo", "az", "zzzzzz", "ばばば", "",
 ];
 const search = createSearch(names);
 

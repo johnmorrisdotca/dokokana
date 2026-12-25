@@ -13,7 +13,7 @@
 
 ## Rules of this package
 
-- Finds Japanese names in a list however they are typed. The matcher depends on Ludishtein only.
+- Finds Japanese names in a list however they are typed. The matcher has no dependencies.
 - The site's own readings and hand corrections come before anything looked up.
 - No dictionary reaches the page. No JMnedict data is in the package.
 - `test/cases.json` is what every version in every language must give.

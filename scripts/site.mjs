@@ -22,7 +22,7 @@ writeFileSync("site/people.json", JSON.stringify({ people: listed, facts }));
 const licence = (path) => readFileSync(path, "utf8").trim();
 writeFileSync(
   "site/licences.txt",
-  `${[licence("LICENSE"), `Kazoku UI\n\n${licence("node_modules/@johnmorrisdotca/kazoku-ui/LICENSE")}`, `Nanori\n\n${licence("node_modules/@johnmorrisdotca/nanori/NOTICE.md")}`, `Ludishtein\n\n${licence("node_modules/@johnmorrisdotca/ludishtein/LICENSE")}`].join(`\n\n${"-".repeat(72)}\n\n`)}\n`,
+  `${[licence("LICENSE"), `Kazoku UI\n\n${licence("node_modules/@johnmorrisdotca/kazoku-ui/LICENSE")}`, `Nanori\n\n${licence("node_modules/@johnmorrisdotca/nanori/NOTICE.md")}`].join(`\n\n${"-".repeat(72)}\n\n`)}\n`,
 );
 writeFileSync("site/.nojekyll", "");
 await build({

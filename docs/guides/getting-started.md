@@ -39,7 +39,7 @@ search("tanaka")[0].item; // the player
 
 `search(query, { limit, typos })` returns `{ item, index, match, ranges }`.
 
-- `match` is `"whole"`, `"start"`, `"inside"` or `"typo"`, and results come in that order.
+- `match` is `"whole"`, `"start"`, `"inside"`, `"typo"` or `"part"`, and results come in that order.
 - Within one kind, the order of your list is kept, so put the best-known first.
 - `ranges` are the places in `text` that hold what was typed. It is empty when the name was found by its sound.
 

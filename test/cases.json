@@ -624,6 +624,10 @@
   {
    "text": "九里 亜蓮",
    "reading": "くり あれん"
+  },
+  {
+   "text": "今岡 真訪",
+   "reading": "いまおか まほう"
   }
  ],
  "search": [
@@ -939,6 +943,24 @@
     [
      12,
      "whole"
+    ]
+   ]
+  },
+  {
+   "query": "imaoka makoto",
+   "found": [
+    [
+     20,
+     "part"
+    ]
+   ]
+  },
+  {
+   "query": "いまおかまこと",
+   "found": [
+    [
+     20,
+     "part"
     ]
    ]
   },

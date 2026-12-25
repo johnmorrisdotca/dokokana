@@ -16,7 +16,6 @@ const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 const site = "https://app.test";
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 const cdn = `https://cdn.jsdelivr.net/npm/${name}@${version}/`;
-const ludishtein = "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1.1/";
 const failures = [];
 
 async function step(what, run) {
@@ -96,11 +95,7 @@ async function open(path) {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route("**/*", (route) => {
     const url = route.request().url();
-    const file = url.startsWith(cdn)
-      ? join(home, url.slice(cdn.length))
-      : url.startsWith(ludishtein)
-        ? join("node_modules/@johnmorrisdotca/ludishtein", url.slice(ludishtein.length))
-        : join(at(), url.slice(site.length));
+    const file = url.startsWith(cdn) ? join(home, url.slice(cdn.length)) : join(at(), url.slice(site.length));
     return route.fulfill({
       body: readFileSync(file),
       contentType: types[extname(file)],

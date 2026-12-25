@@ -56,13 +56,27 @@
   "sideEffects": false,
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./build": { "types": "./dist/build.d.ts", "default": "./dist/build.js" },
-    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./build": {
+      "types": "./dist/build.d.ts",
+      "default": "./dist/build.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "CHANGELOG.md"],
-  "engines": { "node": ">=22" },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepack": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && pnpm build",
@@ -80,18 +94,21 @@
     "check:pages": "node scripts/tables.mjs --check",
     "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm check:pages && pnpm check:standard"
   },
-  "dependencies": {
-    "@johnmorrisdotca/ludishtein": "^1.1.0"
-  },
   "peerDependencies": {
     "@johnmorrisdotca/kirimoji": ">=0.1.1",
     "@johnmorrisdotca/nanori": ">=0.5.0",
     "react": ">=18"
   },
   "peerDependenciesMeta": {
-    "@johnmorrisdotca/kirimoji": { "optional": true },
-    "@johnmorrisdotca/nanori": { "optional": true },
-    "react": { "optional": true }
+    "@johnmorrisdotca/kirimoji": {
+      "optional": true
+    },
+    "@johnmorrisdotca/nanori": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
@@ -111,7 +128,9 @@
     "vitest": "5.1.2"
   },
   "packageManager": "pnpm@10.34.10",
-  "publishConfig": { "access": "public" },
+  "publishConfig": {
+    "access": "public"
+  },
   "family": {
     "notApplicable": {
       "embed": "a search box over the site's own list: there is nothing of ours to frame",

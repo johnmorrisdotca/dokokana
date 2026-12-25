@@ -62,14 +62,11 @@ const { entries, unsure } = reader.entries(names); // unsure: check these by han
 
 ## With a script tag, a bundler, TypeScript / scriptタグ、バンドラー、TypeScript
 
-The package is ES modules with types. Vite, webpack and esbuild bundle it with no setting. In a plain page, map the one dependency and import from a CDN:
+The package is ES modules with types and no dependencies. Vite, webpack and esbuild bundle it with no setting. A plain page imports it from a CDN:
 
-型定義付きのESモジュールです。Vite、webpack、esbuildでは、設定なしでバンドルできます。ビルドしないページでは、1つだけある依存パッケージの場所をimport mapで指定して、CDNから読み込みます。
+型定義付きのESモジュールで、依存パッケージはありません。Vite、webpack、esbuildでは、設定なしでバンドルできます。ビルドしないページでは、CDNから読み込みます。
 
 ```html
-<script type="importmap">
-  { "imports": { "@johnmorrisdotca/ludishtein/small": "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1.1/dist/small.js" } }
-</script>
 <script type="module">
   import { createSearch } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/dokokana@0.1.0/dist/index.js";
 </script>
@@ -90,6 +87,10 @@ Tested examples are in [examples/](examples).
 Each tool is given the same names and readings, as it starts and as its documentation advises. The list is not the one the spelling rules were written on. First, **every figure where another tool does better**; then how often the right person is found, and the speed. [All the tables](docs/guides/comparison.md).
 
 どのツールにも同じ名前と読み方を渡し、初期設定と、ドキュメントが勧める設定の両方で調べています。テストに使った一覧は、表記の規則を作るときに使った一覧とは別のものです。まず**ほかのツールのほうが良い数値をすべて**示し、次に探している人が見つかる割合と速さを示します。[すべての表](docs/guides/ja/comparison.md)。
+
+**In the automatic readings figures, the readings given to the other tools were made by Dokokana's own preparing step**; a site using them alone would have to make readings itself.
+
+自動の読み方の数値では、ほかのツールに渡した読み方も、Dokokanaの準備の処理で作ったものです。ほかのツールだけを使うサイトは、読み方を自分で用意する必要があります。
 
 <!-- bench:lost -->
 

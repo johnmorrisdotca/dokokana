@@ -3,7 +3,8 @@ import { writeFileSync } from "node:fs";
 import { dictionaryReadings } from "@johnmorrisdotca/nanori/jmnedict";
 import { createReader } from "../dist/build.js";
 import { fold } from "../dist/index.js";
-import { athletes, people, rng } from "./lists.mjs";
+import { athletes, fresh, people, rng } from "./lists.mjs";
+import { others as prepared, strings } from "./prepared.mjs";
 import { nonsense, ways } from "./queries.mjs";
 import { tools } from "./tools.mjs";
 
@@ -22,10 +23,11 @@ function score(find, list, targets, way, r) {
   return { first: percent(first, targets.length), five: percent(five, targets.length) };
 }
 
-const list = athletes();
+// Nothing was worked on these names: see lists.mjs.
+const list = fresh();
 const targets = list.filter((_, i) => i % 4 === 0);
 const given = list.map((a) => ({ text: a.text, reading: a.kana }));
-const out = { athletes: list.length, searched: targets.length, given: {}, kept: {}, keptKana: {}, nonsense: {}, built: {}, oneOrder: {} };
+const out = { listed: list.length, searched: targets.length, given: {}, kept: {}, keptKana: {}, nonsense: {}, built: {}, oneOrder: {}, prepared: {} };
 const reader = await createReader();
 const rich = await createReader({ dictionary: dictionaryReadings });
 const built = list.map((a) => reader.entry(a.text));
@@ -50,7 +52,7 @@ for (const [name, make] of Object.entries(tools())) {
     out[field][name] = percent(kept, keys);
   }
   out.nonsense[name] = Object.fromEntries(
-    Object.entries(nonsense(rng(11), 200)).map(([kind, qs]) => [kind, percent(qs.filter((q) => find(q).length).length, qs.length)]),
+    Object.entries(nonsense(rng(11), 1000)).map(([kind, qs]) => [kind, percent(qs.filter((q) => find(q).length).length, qs.length)]),
   );
   console.error("given", name);
 }
@@ -59,15 +61,34 @@ for (const [name, make] of Object.entries(tools({ both: false })))
 // Automatic readings: the others are given the most usual reading of each part.
 for (const [name, make] of Object.entries(tools())) {
   const find = make(built.map((e) => ({ text: e.text, reading: name === "dokokana" ? e.reading : first(e) })));
-  out.built[name] = Object.fromEntries(["hiragana", "english", "typo"].map((id) => [id, score(find, list, targets, ways[id][2], rng(7))]));
+  out.built[name] = Object.fromEntries(Object.entries(ways).map(([id, [, , way]]) => [id, score(find, list, targets, way, rng(7))]));
   console.error("built", name);
 }
 
+// Two tools a site may have already, with the names as they are and with what Dokokana prepares from them. With no
+// readings of its own, a site has only the written name to give them.
+for (const [readings, without, with_] of [
+  ["given", given.map((e) => [e.text, e.reading]), given.map(strings)],
+  ["built", list.map((a) => [a.text]), built.map(strings)],
+])
+  for (const [tool, make] of Object.entries(prepared))
+    for (const [state, keys] of [["without", without], ["with", with_]]) {
+      const find = make(keys);
+      out.prepared[`${readings}-${tool}-${state}`] = {
+        ...Object.fromEntries(Object.entries(ways).map(([id, [, , way]]) => [id, score(find, list, targets, way, rng(7))])),
+        nonsense: Object.fromEntries(
+          Object.entries(nonsense(rng(11), 1000)).map(([kind, qs]) => [kind, percent(qs.filter((q) => find(q).length).length, qs.length)]),
+        ),
+      };
+      console.error("prepared", readings, tool, state);
+    }
+
 // A list that does not come from Wikidata: particular people in JMnedict, one reading each with no split.
-const others = people();
+// The first 3,000 of these were looked at while the reader was made.
+const unseen = people(3000, 3000);
 out.people = { listed: 1000, searched: 250, readings: {}, found: {} };
 for (const [label, who] of [["nanori", reader], ["dictionary", rich]]) {
-  for (const [set, rows] of [["people", others], ["athletes", athletes(6000)]]) {
+  for (const [set, rows] of [["people", unseen], ["athletes", athletes(6000)]]) {
     let right = 0;
     let sure = 0;
     let sureRight = 0;
@@ -85,7 +106,7 @@ for (const [label, who] of [["nanori", reader], ["dictionary", rich]]) {
     console.error("readings", label, set);
   }
 }
-const sub = others.slice(0, 1000);
+const sub = unseen.slice(0, 1000);
 for (const [label, who] of [["nanori", reader], ["dictionary", rich]]) {
   const entries = sub.map((a) => who.entry(a.text));
   for (const [name, make] of Object.entries(tools())) {

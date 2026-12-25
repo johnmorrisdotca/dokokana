@@ -7,10 +7,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@johnmorrisdotca/ludishtein':
-        specifier: ^1.1.0
-        version: 1.1.0
     devDependencies:
       '@biomejs/biome':
         specifier: 2.6.10
@@ -310,11 +306,6 @@ packages:
   '@johnmorrisdotca/kirimoji@0.1.1':
     resolution: {integrity: sha512-k0HOwXFRqoBPMsDuIOCn1yQ1mUjyRaIRNcs6KyMPQ0M/D+MntuxnWrNGBfoM25K5EZilWiOVcmrvqG6trBduSg==}
     engines: {node: '>=22'}
-
-  '@johnmorrisdotca/ludishtein@1.1.0':
-    resolution: {integrity: sha512-04gMenfg+TUe57aZ/xSxdxA72fAz2/khF0RYcoI18vtWjK4oLMp4WyaG06zDQXsfyz1Huap2FJoHQe/BG7YHVA==}
-    engines: {node: '>=22'}
-    hasBin: true
 
   '@johnmorrisdotca/nanori@0.5.0':
     resolution: {integrity: sha512-a8yMx9BmRQW8/iP5BGmtz1kekp1k8XBbnRXwF+qC2yFCIbbnhnMhyrxj/i9kVjYDEufLnL4bszmRIbnEyUqq+w==}
@@ -942,8 +933,6 @@ snapshots:
       typescript: 5.9.3
 
   '@johnmorrisdotca/kirimoji@0.1.1': {}
-
-  '@johnmorrisdotca/ludishtein@1.1.0': {}
 
   '@johnmorrisdotca/nanori@0.5.0': {}
 
