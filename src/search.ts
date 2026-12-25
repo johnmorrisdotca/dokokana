@@ -1,5 +1,5 @@
-import { closest } from "@johnmorrisdotca/ludishtein/small";
 import { both, fold, plain, queryForms, short, typed } from "./fold.js";
+import { nearest, ready } from "./near.js";
 
 /**
  * A name in the site's list, with what the site knows about how it is read.
@@ -219,36 +219,37 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
     const versus = (query: string, forms: (i: number) => string) => {
       const cut = (k: number) => Math.floor((k * query.length) / count);
       const pieces = Array.from({ length: count }, (_, k) => query.slice(cut(k), cut(k + 1))).filter(Boolean);
-      return { query, pieces, forms };
+      return { query, pieces, forms, made: ready(query) };
     };
     const tries = [versus(folded, (i) => prepared[i] as string), versus(raw, asTyped)];
     const out: [number, number][] = [];
-    const swaps = { swaps: true };
     for (let i = 0; i < prepared.length; i++) {
       let best = Infinity;
-      for (const { query, pieces, forms } of tries) {
+      for (const { query, pieces, forms, made } of tries) {
         // The second comparison is the first over again when nothing differs.
         if (query === folded && forms === asTyped && !spelled[i]) continue;
         const hay = forms(i);
         if (!pieces.some((piece) => hay.includes(piece))) continue;
-        const size = query.length;
-        const segments = hay.split("|").filter((s) => s.length >= size - most);
-        // A whole name comes before the start of a longer one, which is still being typed. A letter may be missing
-        // from that start or added to it, so it is tried one shorter and one longer too.
-        const whole = closest(query, segments.filter((s) => s.length <= size + most), most, swaps);
-        const longer = segments.filter((s) => s.length > size);
-        const start = closest(query, longer.map((s) => s.slice(0, size)), most, swaps);
-        const other = closest(query, longer.flatMap((s) => [s.slice(0, size - 1), s.slice(0, size + 1)]), most, swaps);
-        best = Math.min(
-          best,
-          whole ? whole.distance * 2 : Infinity,
-          start ? start.distance * 2 + 1 : Infinity,
-          other ? other.distance * 2 + 1.5 : Infinity,
-        );
+        best = Math.min(best, nearest(made, hay, most));
       }
       if (best < Infinity) out.push([i, best]);
     }
     return out.sort((a, b) => a[1] - b[1] || a[0] - b[0]).map(([i]) => i);
+  }
+
+  // Which names hold each part, made when it is first needed.
+  let holders: Map<string, number[]> | undefined;
+  function holding(part: string): number[] {
+    if (!holders) {
+      holders = new Map();
+      for (let i = 0; i < single.length; i++)
+        for (const one of (single[i] as string).split("|")) {
+          const held = holders.get(one);
+          if (held) held.push(i);
+          else holders.set(one, [i]);
+        }
+    }
+    return holders.get(part) ?? [];
   }
 
   /**
@@ -258,30 +259,27 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
   function partly(query: string): number[] {
     const words = query.split(BETWEEN).filter(Boolean);
     const forms = words.map((word) => queryForms(word)[0] ?? "").filter((form) => /^[a-z]+$/.test(form));
-    const out: [number, number, number][] = [];
-    for (let i = 0; i < single.length; i++) {
-      const parts = single[i] as string;
-      let size = 0;
-      let near = 0;
-      if (words.length > 1) {
-        for (const form of forms) if (form.length >= WORD && parts.includes(`|${form}|`)) size += form.length;
-      } else {
-        const form = forms[0] ?? "";
-        const list = parts.split("|");
-        for (const part of list) {
-          if (part.length < RUN) continue;
-          const starts = form.startsWith(part);
-          if (!starts && !form.endsWith(part)) continue;
-          const rest = starts ? form.slice(part.length) : form.slice(0, -part.length);
-          // The family name is typed first far more often than last.
-          size = Math.max(size, part.length + (starts && (leading[i] as string).includes(`|${part}|`) ? 0.5 : 0));
-          // Among many who share the part, the one whose other name begins the same way comes first.
-          for (const other of list) if (other !== part) near = Math.max(near, agree(rest, other));
+    const sizes = new Map<number, [size: number, near: number]>();
+    if (words.length > 1) {
+      for (const form of forms)
+        if (form.length >= WORD) for (const i of holding(form)) sizes.set(i, [(sizes.get(i)?.[0] ?? 0) + form.length, 0]);
+    } else {
+      const form = forms[0] ?? "";
+      for (let length = form.length; length >= RUN; length--)
+        for (const starts of [true, false]) {
+          const part = starts ? form.slice(0, length) : form.slice(-length);
+          const rest = starts ? form.slice(length) : form.slice(0, -length);
+          for (const i of holding(part)) {
+            // The family name is typed first far more often than last.
+            const size = length + (starts && (leading[i] as string).includes(`|${part}|`) ? 0.5 : 0);
+            // Among many who share the part, the one whose other name begins the same way comes first.
+            let near = sizes.get(i)?.[1] ?? 0;
+            for (const other of (single[i] as string).split("|")) if (other !== part) near = Math.max(near, agree(rest, other));
+            sizes.set(i, [Math.max(sizes.get(i)?.[0] ?? 0, size), near]);
+          }
         }
-      }
-      if (size) out.push([i, size, near]);
     }
-    return out.sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[0] - b[0]).map(([i]) => i);
+    return [...sizes].sort(([i, a], [j, b]) => b[0] - a[0] || b[1] - a[1] || i - j).map(([i]) => i);
   }
 
   return (query: string, asked: SearchOptions = {}): { total: number; results: Found<T>[] } => {
