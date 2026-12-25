@@ -30,15 +30,20 @@ export function athletes(size = 1000, skip = 0) {
 }
 
 /**
- * People known for something other than sport, who are in none of the other lists. Nothing was worked on them: they
- * are what the published figures are measured on.
+ * The held-out list the published figures are measured on: public Japanese people from Wikidata known for something
+ * other than sport, drawn at random. Left out before the draw: everybody in the athletes' file, every name among the
+ * JMnedict people, and the 1,000 of an earlier draw (seed 4). Nothing is tuned on these names.
  */
-export function fresh(size = 1000) {
+export function heldOut(size = 1000) {
   const squeeze = (name) => name.replace(/[\s　]+/g, "");
-  const seen = new Set([...wikidata("athletes-raw.json").map((a) => squeeze(a.ja)), ...people().map((a) => a.text)]);
   const athlete = JSON.parse(readFileSync(data("athletes-raw.json")));
+  const seen = new Set([...Object.values(athlete).map((a) => squeeze(a.ja)), ...people(Number.POSITIVE_INFINITY).map((a) => a.text)]);
   const others = wikidata("others-raw.json").filter((a) => !athlete[a.id] && !seen.has(squeeze(a.ja)));
-  return chosen(shuffle(rng(4), others).slice(0, size));
+  const earlier = new Set(shuffle(rng(4), [...others]).slice(0, 1000).map((a) => squeeze(a.ja)));
+  const rest = others.filter((a) => !earlier.has(squeeze(a.ja)));
+  // One person for each written name, so a search has one right answer.
+  const unique = [...new Map(rest.map((a) => [squeeze(a.ja), a])).values()];
+  return chosen(shuffle(rng(6), unique).slice(0, size));
 }
 
 const wikidata = (file) =>

@@ -3,7 +3,7 @@ import { writeFileSync } from "node:fs";
 import { dictionaryReadings } from "@johnmorrisdotca/nanori/jmnedict";
 import { createReader } from "../dist/build.js";
 import { fold } from "../dist/index.js";
-import { athletes, fresh, people, rng } from "./lists.mjs";
+import { athletes, heldOut, people, rng } from "./lists.mjs";
 import { others as prepared, strings } from "./prepared.mjs";
 import { nonsense, ways } from "./queries.mjs";
 import { tools } from "./tools.mjs";
@@ -23,11 +23,18 @@ function score(find, list, targets, way, r) {
   return { first: percent(first, targets.length), five: percent(five, targets.length) };
 }
 
-// Nothing was worked on these names: see lists.mjs.
-const list = fresh();
-const targets = list.filter((_, i) => i % 4 === 0);
+/** The share of nonsense queries of each kind that show anything. */
+function shown(find) {
+  return Object.fromEntries(
+    Object.entries(nonsense(rng(11), 1000)).map(([kind, qs]) => [kind, percent(qs.filter((q) => find(q).length).length, qs.length)]),
+  );
+}
+
+// Nothing was worked on these names: see lists.mjs. Every one of them is searched for.
+const list = heldOut();
+const targets = list;
 const given = list.map((a) => ({ text: a.text, reading: a.kana }));
-const out = { listed: list.length, searched: targets.length, given: {}, kept: {}, keptKana: {}, nonsense: {}, built: {}, oneOrder: {}, prepared: {} };
+const out = { listed: list.length, searched: targets.length, given: {}, kept: {}, keptKana: {}, nonsense: {}, nonsenseBuilt: {}, built: {}, oneOrder: {}, prepared: {} };
 const reader = await createReader();
 const rich = await createReader({ dictionary: dictionaryReadings });
 const built = list.map((a) => reader.entry(a.text));
@@ -51,9 +58,7 @@ for (const [name, make] of Object.entries(tools())) {
     }
     out[field][name] = percent(kept, keys);
   }
-  out.nonsense[name] = Object.fromEntries(
-    Object.entries(nonsense(rng(11), 1000)).map(([kind, qs]) => [kind, percent(qs.filter((q) => find(q).length).length, qs.length)]),
-  );
+  out.nonsense[name] = shown(find);
   console.error("given", name);
 }
 for (const [name, make] of Object.entries(tools({ both: false })))
@@ -62,6 +67,7 @@ for (const [name, make] of Object.entries(tools({ both: false })))
 for (const [name, make] of Object.entries(tools())) {
   const find = make(built.map((e) => ({ text: e.text, reading: name === "dokokana" ? e.reading : first(e) })));
   out.built[name] = Object.fromEntries(Object.entries(ways).map(([id, [, , way]]) => [id, score(find, list, targets, way, rng(7))]));
+  out.nonsenseBuilt[name] = shown(find);
   console.error("built", name);
 }
 
@@ -76,9 +82,7 @@ for (const [readings, without, with_] of [
       const find = make(keys);
       out.prepared[`${readings}-${tool}-${state}`] = {
         ...Object.fromEntries(Object.entries(ways).map(([id, [, , way]]) => [id, score(find, list, targets, way, rng(7))])),
-        nonsense: Object.fromEntries(
-          Object.entries(nonsense(rng(11), 1000)).map(([kind, qs]) => [kind, percent(qs.filter((q) => find(q).length).length, qs.length)]),
-        ),
+        nonsense: shown(find),
       };
       console.error("prepared", readings, tool, state);
     }
