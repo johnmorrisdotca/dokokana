@@ -1,3 +1,4 @@
+import { among, type Joined, joined } from "./among.js";
 import { both, fold, plain, queryForms, short, typed } from "./fold.js";
 import { nearest, ready } from "./near.js";
 
@@ -167,6 +168,8 @@ function rangesIn(text: string, query: string): [number, number][] {
   return ranges.sort((a, b) => a[0] - b[0]);
 }
 
+/** A query, the forms it is compared with all in one, and those of one name. */
+type Pass = [query: string, forms: Joined, form: (place: number) => string];
 const KINDS = ["whole", "start", "inside"] as const;
 /** The fewest letters of one word, and of a name run into the next, that find a person by that part alone. */
 const WORD = 3;
@@ -202,6 +205,11 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
     leading.push(`|${[...new Set(all.filter((parts) => parts.length > 1).map((parts) => fold(parts[0] as string)))].join("|")}|`);
   }
   const asTyped = (i: number) => spelled[i] || (prepared[i] as string);
+  const folds = joined(prepared);
+  let types: typeof folds | undefined;
+  // The typed forms that no folded form already holds, for a query that is the same both ways.
+  let extras: string[] | undefined;
+  let others: typeof folds | undefined;
 
   const found = (index: number, match: MatchKind, query: string): Found<T> => ({
     item: items[index] as T,
@@ -216,25 +224,42 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
   function mistaken(folded: string, raw: string, most: number): number[] {
     const count = most * 2 + 1;
     // A mistake can break a spelling rule ("chziaki"), so the letters as typed are compared as well.
-    const versus = (query: string, forms: (i: number) => string) => {
-      const cut = (k: number) => Math.floor((k * query.length) / count);
-      const pieces = Array.from({ length: count }, (_, k) => query.slice(cut(k), cut(k + 1))).filter(Boolean);
-      return { query, pieces, forms, made: ready(query) };
-    };
-    const tries = [versus(folded, (i) => prepared[i] as string), versus(raw, asTyped)];
-    const out: [number, number][] = [];
-    for (let i = 0; i < prepared.length; i++) {
-      let best = Infinity;
-      for (const { query, pieces, forms, made } of tries) {
-        // The second comparison is the first over again when nothing differs.
-        if (query === folded && forms === asTyped && !spelled[i]) continue;
-        const hay = forms(i);
-        if (!pieces.some((piece) => hay.includes(piece))) continue;
-        best = Math.min(best, nearest(made, hay, most));
+    const same = raw === folded;
+    if (same)
+      extras ??= spelled.map((forms, i) => {
+        const held = new Set((prepared[i] as string).split("|"));
+        const more = forms.split("|").filter((form) => !held.has(form));
+        return more.length ? `|${more.join("|")}|` : "";
+      });
+    if (same) others ??= joined(extras as string[]);
+    else types ??= joined(prepared.map((_, i) => asTyped(i)));
+    const scores = new Float64Array(prepared.length).fill(Infinity);
+    const seen = new Uint8Array(prepared.length);
+    const second: Pass = same ? [raw, others as Joined, (i) => (extras as string[])[i] as string] : [raw, types as Joined, asTyped];
+    for (const [query, forms, form] of [[folded, folds, (i) => prepared[i] as string], second] as Pass[]) {
+      const made = ready(query);
+      const look = (i: number) => {
+        const hay = form(i);
+        if (hay) scores[i] = Math.min(scores[i] as number, nearest(made, hay, most));
+      };
+      const pieces = Array.from({ length: count }, (_, k) =>
+        query.slice(Math.floor((k * query.length) / count), Math.floor(((k + 1) * query.length) / count)),
+      ).filter(Boolean);
+      // A piece of one letter is in nearly every name, so there is nothing to skip.
+      if (pieces.some((piece) => piece.length < 3)) for (let i = 0; i < prepared.length; i++) look(i);
+      else {
+        seen.fill(0);
+        for (const piece of pieces)
+          among(forms, piece, (i) => {
+            if (seen[i]) return;
+            seen[i] = 1;
+            look(i);
+          });
       }
-      if (best < Infinity) out.push([i, best]);
     }
-    return out.sort((a, b) => a[1] - b[1] || a[0] - b[0]).map(([i]) => i);
+    const out: number[] = [];
+    for (let i = 0; i < scores.length; i++) if ((scores[i] as number) < Infinity) out.push(i);
+    return out.sort((a, b) => (scores[a] as number) - (scores[b] as number) || a - b);
   }
 
   // Which names hold each part, made when it is first needed.
@@ -287,17 +312,16 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
     if (forms.length === 0) return { total: 0, results: [] };
     const raw = typed(query);
     const tiers: number[][] = [[], [], []];
-    for (let i = 0; i < prepared.length; i++) {
-      const hay = prepared[i] as string;
-      let best = 3;
-      for (const form of forms) {
-        if (!hay.includes(form)) continue;
-        // Two Latin letters in the middle of a word say too little.
-        const inside = form.length > 2 || !/^[a-z]+$/.test(form) ? 2 : 3;
-        best = Math.min(best, hay.includes(`|${form}|`) ? 0 : hay.includes(`|${form}`) ? 1 : inside);
-      }
-      if (best < 3) (tiers[best] as number[]).push(i);
+    const kinds = new Uint8Array(prepared.length).fill(3);
+    for (const form of forms) {
+      // Two Latin letters in the middle of a word say too little.
+      const inside = form.length > 2 || !/^[a-z]+$/.test(form) ? 2 : 3;
+      among(folds, form, (i) => {
+        const hay = prepared[i] as string;
+        kinds[i] = Math.min(kinds[i] as number, hay.includes(`|${form}|`) ? 0 : hay.includes(`|${form}`) ? 1 : inside);
+      });
     }
+    for (let i = 0; i < kinds.length; i++) if ((kinds[i] as number) < 3) (tiers[kinds[i] as number] as number[]).push(i);
     // かな and かんな are one form: the one spelled as typed comes first.
     const exact = (i: number) => Number(asTyped(i).includes(`|${raw}|`));
     (tiers[0] as number[]).sort((a, b) => exact(b) - exact(a));

@@ -19,6 +19,16 @@ export function ready(query: string): Ready {
 
 const BAR = 124;
 
+/** Whether any cell of this column is `most` or less. Only those near the diagonal can be. */
+function within(up: number, down: number, length: number, size: number, most: number): boolean {
+  let cell = length;
+  for (let i = 0; i < size && i < length + most; i++) {
+    cell += ((up >> i) & 1) - ((down >> i) & 1);
+    if (cell <= most) return true;
+  }
+  return length <= most;
+}
+
 /**
  * The score of the nearest form with at most `most` mistakes: twice the mistakes for a whole form, and then 1 more for
  * the start of a longer one of the query's length, or 1.5 for a start one letter shorter or longer. Infinity for none.
@@ -54,6 +64,9 @@ export function nearest({ size, places }: Ready, hay: string, most: number): num
       if (length === size - 1) shorter = score;
       else if (length === size) level = score;
       else if (length === size + 1) longer = score;
+      // Most forms are nowhere near after a few letters. No later cell of the table can be lower than the lowest of
+      // this column, so the rest of such a form need not be read.
+      if ((length === most + 2 || length === most + 4) && shorter > most && !within(up, down, length, size, most)) break;
       code = hay.charCodeAt(++at);
     }
     const ended = code === BAR;
