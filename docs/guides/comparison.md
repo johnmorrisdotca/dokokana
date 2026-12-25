@@ -205,6 +205,31 @@ Readings looked up automatically (without JMnedict), right person in the first f
 
 <!-- /bench:built -->
 
+<!-- bench:built-all -->
+
+The same automatic readings, with Fuse.js and MiniSearch also given every reading Dokokana uses (up to three for each part, in every pairing and both name orders, as an array of strings). First five, %; nonsense is the share that showed anything.
+
+| Way of typing | Dokokana | Fuse.js, all readings | Fuse.js, set up, all readings | MiniSearch, all readings | MiniSearch, set up, all readings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Kanji, full name (田中雅美) | 100 | 100 | 100 | 100 | 100 |
+| Kanji, the first two characters (田中) | 100 | 100 | 100 | 2 | 100 |
+| Hiragana (たなかまさみ) | 91 | 92 | 87 | 76 | 81 |
+| Katakana (タナカマサミ) | 91 | 0 | 0 | 0 | 0 |
+| Published English spelling (tanaka masami) | 93 | 78 | 85 | 84 | 91 |
+| The other order (masami tanaka) | 91 | 79 | 85 | 84 | 91 |
+| Hepburn with ou and uu | 93 | 84 | 86 | 91 | 92 |
+| Kunrei (si, tu, hu) | 93 | 75 | 84 | 76 | 88 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 93 | 77 | 85 | 80 | 89 |
+| Half-typed: family name and 2 letters (tanaka ma) | 90 | 73 | 80 | 71 | 87 |
+| Half-typed during Japanese input (たなかm) | 91 | 74 | 79 | 0 | 83 |
+| One typing mistake, full name | 86 | 66 | 80 | 59 | 85 |
+| One typing mistake, family name only (many share it) | 72 | 29 | 61 | 0 | 60 |
+| Nonsense shown: random syllables | 0.8 | 99.8 | 9 | 0 | 0.6 |
+| Nonsense shown: random letters | 0 | 42.2 | 0 | 0 | 0 |
+| Nonsense shown: random kana | 0.4 | 99.3 | 0.8 | 0 | 0.1 |
+
+<!-- /bench:built-all -->
+
 ## Size
 
 <!-- bench:size -->

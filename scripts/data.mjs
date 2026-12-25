@@ -137,6 +137,28 @@ const compared = [
   },
 ];
 
+// Fuse.js and MiniSearch with every automatic reading Dokokana uses, beside the runs with the likeliest one only.
+const EVERY = ["fuse", "fuse-set", "minisearch", "minisearch-set"];
+const EVERY_WORDS = EVERY.map((t) => word(`${NAMES[TOOLS.indexOf(t)]}, all readings`, `${NAMES_JA[TOOLS.indexOf(t)]}、すべての読み方`));
+const NONSENSE = [
+  ["random syllables", "でたらめな音節"],
+  ["random letters", "でたらめな英字"],
+  ["random kana", "でたらめなかな"],
+];
+const rounded = (n) => number(Math.round(n * 10) / 10, "");
+compared.splice(compared.findIndex((t) => t.id === "built") + 1, 0, {
+  id: "built-all",
+  note: word(
+    "The same automatic readings, with Fuse.js and MiniSearch also given every reading Dokokana uses (up to three for each part, in every pairing and both name orders, as an array of strings). First five, %; nonsense is the share that showed anything.",
+    "同じ自動の読み方で、Fuse.jsとMiniSearchにもDokokanaが使うすべての読み方を渡した場合です（姓と名それぞれ最大3つの全組み合わせを、両方の順で、文字列の配列として渡します）。上位5件の割合（％）。でたらめな入力は、何か表示された割合です。",
+  ),
+  heads: heads(way, [word("Dokokana", "Dokokana"), ...EVERY_WORDS]),
+  rows: [
+    ...Object.entries(ways).map(([id, [en, ja]]) => row(en, ja, [percent(quality.built.dokokana[id].five), ...EVERY.map((t) => percent(quality.builtAll[t][id].five))])),
+    ...NONSENSE.map(([en, ja]) => row(`Nonsense shown: ${en}`, `でたらめな入力で表示：${ja}`, [rounded(quality.nonsenseBuilt.dokokana[en]), ...EVERY.map((t) => rounded(quality.nonsenseBuiltAll[t][en]))])),
+  ],
+});
+
 const PREPARED = ["fuse-without", "fuse-with", "minisearch-without", "minisearch-with"];
 const prepared = (id, readings, note) => ({
   id,
@@ -170,27 +192,32 @@ const WHERE = {
 function lost() {
   const lines = [];
   // `values` follow TOOLS; a tool that was not run is null. Figures are compared as they are printed.
-  const judge = (en, ja, values, lower = false) => {
+  const judge = (en, ja, values, lower = false, names = NAMES, namesJa = NAMES_JA) => {
     const run = values.slice(1).filter((v) => v !== null);
     const best = lower ? Math.min(...run) : Math.max(...run);
     if (lower ? best >= values[0] : best <= values[0]) return;
-    const who = TOOLS.map((_, i) => i).filter((i) => i && values[i] === best);
+    const who = values.map((_, i) => i).filter((i) => i && values[i] === best);
     lines.push(
       row(en, ja, [
         number(values[0], ""),
         number(best, ""),
-        { value: who.length, words: word(who.map((i) => NAMES[i]).join(", "), who.map((i) => NAMES_JA[i]).join("、")) },
+        { value: who.length, words: word(who.map((i) => names[i]).join(", "), who.map((i) => namesJa[i]).join("、")) },
       ]),
     );
   };
   for (const table of compared.filter((t) => t.id in WHERE))
     for (const { cells } of table.rows) {
       const [label, ...rest] = cells;
+      // A held-out row on automatic readings is judged against both set-ups of Fuse.js and MiniSearch.
+      const id = table.id === "built" && Object.keys(ways).find((key) => ways[key][0] === label.words.en);
+      const every = id ? EVERY.map((t) => Math.round(quality.builtAll[t][id].five)) : [];
       judge(
         `${label.words.en}: ${WHERE[table.id].en}`,
         `${label.words.ja}：${WHERE[table.id].ja}`,
-        rest.map((c) => Number(c.words.en)),
+        [...rest.map((c) => Number(c.words.en)), ...every],
         table.id === "nonsense",
+        [...NAMES, ...EVERY_WORDS.map((w) => w.en)],
+        [...NAMES_JA, ...EVERY_WORDS.map((w) => w.ja)],
       );
     }
   // Plain includes adds nothing to a page, and a tool set up another way is the same code.

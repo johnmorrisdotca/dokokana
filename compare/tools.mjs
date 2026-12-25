@@ -31,7 +31,8 @@ const where = (list, test) => {
 /** Every string one person can be found by, for the tools that are given strings. */
 function strings(list, both) {
   return list.map((x, i) => {
-    const kana = orders(x.reading, both);
+    // One reading, or an array of them: Fuse.js and MiniSearch both take an array of strings for one record.
+    const kana = [x.reading].flat().flatMap((reading) => orders(reading, both));
     return { i, keys: [x.text, ...kana, ...kana.map((s) => wanakana.toRomaji(s))] };
   });
 }

@@ -34,7 +34,7 @@ function shown(find) {
 const list = heldOut();
 const targets = list;
 const given = list.map((a) => ({ text: a.text, reading: a.kana }));
-const out = { listed: list.length, searched: targets.length, given: {}, kept: {}, keptKana: {}, nonsense: {}, nonsenseBuilt: {}, built: {}, oneOrder: {}, prepared: {} };
+const out = { listed: list.length, searched: targets.length, given: {}, kept: {}, keptKana: {}, nonsense: {}, nonsenseBuilt: {}, built: {}, builtAll: {}, nonsenseBuiltAll: {}, oneOrder: {}, prepared: {} };
 const reader = await createReader();
 const rich = await createReader({ dictionary: dictionaryReadings });
 const built = list.map((a) => reader.entry(a.text));
@@ -69,6 +69,15 @@ for (const [name, make] of Object.entries(tools())) {
   out.built[name] = Object.fromEntries(Object.entries(ways).map(([id, [, , way]]) => [id, score(find, list, targets, way, rng(7))]));
   out.nonsenseBuilt[name] = shown(find);
   console.error("built", name);
+}
+
+// The same again with every reading Dokokana uses: each pair of the family and given readings, as an array of strings.
+const all = (e) => (typeof e.reading === "string" ? [e.reading] : e.reading.reduce((done, choices) => done.flatMap((a) => choices.map((b) => (a ? `${a} ${b}` : b))), [""]));
+for (const [name, make] of Object.entries(tools()).filter(([name]) => /^(fuse|minisearch)/.test(name))) {
+  const find = make(built.map((e) => ({ text: e.text, reading: all(e) })));
+  out.builtAll[name] = Object.fromEntries(Object.entries(ways).map(([id, [, , way]]) => [id, score(find, list, targets, way, rng(7))]));
+  out.nonsenseBuiltAll[name] = shown(find);
+  console.error("built, all readings", name);
 }
 
 // Two tools a site may have already, with the names as they are and with what Dokokana prepares from them. With no
