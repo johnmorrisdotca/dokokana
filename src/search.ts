@@ -172,9 +172,16 @@ function rangesIn(text: string, query: string): [number, number][] {
 /** A query, the forms it is compared with all in one, and those of one name. */
 type Pass = [query: string, forms: Joined, form: (place: number) => string];
 const KINDS = ["whole", "start", "inside"] as const;
-/** The fewest letters of one word, and of a name run into the next, that find a person by that part alone. */
+/**
+ * The fewest letters of one word that find a person by that part alone. In a query without spaces, a part followed by
+ * another name of the list needs as many; before anything else it needs RUN, or KANA_RUN for a family name typed in
+ * kana.
+ */
 const WORD = 3;
+const KANA_RUN = 5;
 const RUN = 6;
+/** The fewest letters of a query in kana alone that is read for typing mistakes: a few kana are near too many names. */
+const KANA_TYPO = 8;
 
 /** How many of the first letters of two texts agree. */
 function agree(a: string, b: string): number {
@@ -303,13 +310,22 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
         if (form.length >= WORD) for (const i of holding(form)) sizes.set(i, [(sizes.get(i)?.[0] ?? 0) + form.length, 0]);
     } else {
       const form = forms[0] ?? "";
-      for (let length = form.length; length >= RUN; length--)
+      const inKana = /[ぁ-ヶｦ-ﾟ]/.test(query);
+      for (let length = form.length; length >= WORD; length--)
         for (const starts of [true, false]) {
           const part = starts ? form.slice(0, length) : form.slice(-length);
           const rest = starts ? form.slice(length) : form.slice(0, -length);
+          // Is what is left over a name somebody in the list has?
+          const known = rest.length >= WORD && holding(rest).length > 0;
           for (const i of holding(part)) {
+            const family = (leading[i] as string).includes(`|${part}|`);
+            const enough =
+              (known && (family || !starts)) ||
+              (length >= RUN && (starts || length > RUN || known)) ||
+              (inKana && starts && family && length >= KANA_RUN && rest.length > WORD);
+            if (!enough) continue;
             // The family name is typed first far more often than last.
-            const size = length + (starts && (leading[i] as string).includes(`|${part}|`) ? 0.5 : 0);
+            const size = length + (starts && family ? 0.5 : 0);
             // Among many who share the part, the one whose other name begins the same way comes first.
             let near = sizes.get(i)?.[1] ?? 0;
             for (const other of (single[i] as string).split("|")) if (other !== part) near = Math.max(near, agree(rest, other));
@@ -344,7 +360,8 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
     if (hits.length === 0) {
       // Kana say more in fewer letters, so two mistakes need one letter more.
       const two = /[ぁ-ヶｦ-ﾟ]/.test(query) ? 11 : 10;
-      if (typos && first.length >= 4 && /^[a-z]+$/.test(first))
+      const least = two === 11 && !/[a-z]/i.test(query.normalize("NFKC")) ? KANA_TYPO : 4;
+      if (typos && first.length >= least && /^[a-z]+$/.test(first))
         hits = mistaken(first, raw, first.length >= two ? 2 : 1).map((i) => [i, "typo"] as const);
       const seen = new Set(hits.map(([i]) => i));
       hits.push(...partly(query).filter((i) => !seen.has(i)).map((i) => [i, "part"] as const));

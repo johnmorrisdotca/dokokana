@@ -33,7 +33,7 @@ Only when nothing else matches, and the query has four Latin letters or more: on
 
 ## One part of a name
 
-When nothing matches as a whole, a name is found by one part of it, so a wrong reading of the other part does not hide the person: a word of the query that is a whole part (`imaoka makoto`), or a query without spaces that begins or ends with a part of six letters or more, about three kana (`いまおかまこと`). These come after typing mistakes, and their `match` is `"part"`.
+When nothing matches as a whole, a name is found by one part of it, so a wrong reading of the other part does not hide the person: a word of the query that is a whole part (`imaoka makoto`), or a query without spaces that is one part followed by another name in the list (`いまおかまこと`), or that begins or ends with a part of six letters or more, about three kana. A query typed in kana also finds a family name of five letters or more at its beginning. These come after typing mistakes, and their `match` is `"part"`.
 
 ## Other languages
 

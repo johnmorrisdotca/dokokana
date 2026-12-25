@@ -49,16 +49,20 @@ or `e` to one).
 word. Among the whole matches, those whose typed forms hold the typed form of the query come first. Otherwise, within
 a kind, the order of the list.
 
-**Typing mistakes:** only when nothing else matches, the folded query is Latin letters and has at least 4. One mistake,
+**Typing mistakes:** only when nothing else matches, the folded query is Latin letters and has at least 4 (8 when the query was typed in kana and holds no Latin
+letter). One mistake,
 or two from 10 letters (11 when the query was typed in kana); a swap of neighbours is one mistake. Compare the folded query with the folded forms, and the
 typed query with the typed forms, and keep the better. A whole form comes first, then the start of a longer one of the
 same length as the query, then a start one letter shorter or longer, at the same number of mistakes. Lengths are
 counted in UTF-16 code units, and only the first 31 letters of the typed query are compared.
 
 **One part of a name** (`part`): when nothing matched whole, start or inside. With several words, each word of at least
-3 letters that is a whole part (folded) adds its length. With one word, a part of at least 6 letters that the folded
+3 letters that is a whole part (folded) adds its length. With one word, a part of at least 3 letters that the folded
 query begins or ends with counts its length, plus a half when it is a family name (the first of two or more parts) at
-the beginning; ties go to the longest common beginning of the rest and another part. Larger first, then list order.
+the beginning, if one of these holds: what is left over is a whole part of at least 3 letters of any name in the list,
+and the part is a family name or stands at the end; the part has at least 6 letters, and it stands at the beginning, or
+has 7, or what is left over is such a part; the query holds kana, the part is a family name of at least 5 letters at the
+beginning, and at least 4 letters are left over; ties go to the longest common beginning of the rest and another part. Larger first, then list order.
 They follow the typing mistakes and are not repeated.
 
 `cases.json` is written by `pnpm cases` from the TypeScript package. Read its difference before committing it.
