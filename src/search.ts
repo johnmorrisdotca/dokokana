@@ -1,6 +1,7 @@
 import { among, type Joined, joined } from "./among.js";
 import { both, fold, plain, queryForms, short, typed } from "./fold.js";
 import { nearest, ready } from "./near.js";
+import { type Marks, mark, sieve } from "./sieve.js";
 
 /**
  * A name in the site's list, with what the site knows about how it is read.
@@ -220,6 +221,16 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
     },
   });
 
+  const marked = new WeakMap<Joined, Marks>();
+  function marks(forms: Joined, form: (place: number) => string): Marks {
+    let made = marked.get(forms);
+    if (!made) {
+      made = mark(prepared.length, form);
+      marked.set(forms, made);
+    }
+    return made;
+  }
+
   /** With `most` mistakes, at least one of most * 2 + 1 pieces of the query is untouched, so the rest can be skipped. */
   function mistaken(folded: string, raw: string, most: number): number[] {
     const count = most * 2 + 1;
@@ -238,7 +249,9 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
     const second: Pass = same ? [raw, others as Joined, (i) => (extras as string[])[i] as string] : [raw, types as Joined, asTyped];
     for (const [query, forms, form] of [[folded, folds, (i) => prepared[i] as string], second] as Pass[]) {
       const made = ready(query);
+      const far = sieve(marks(forms, form), query, most);
       const look = (i: number) => {
+        if (far(i)) return;
         const hay = form(i);
         if (hay) scores[i] = Math.min(scores[i] as number, nearest(made, hay, most));
       };
