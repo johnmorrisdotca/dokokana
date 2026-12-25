@@ -11,7 +11,7 @@ It has no reading, or the wrong one. Check what the reader gave (`entry.reading`
 
 ## A typing mistake is not forgiven
 
-Mistakes are looked for only when nothing else matches, in Latin letters, from four letters on.
+Mistakes are looked for only when nothing else matches, from four letters on, counted in Latin letters. A query typed in kana alone needs eight.
 
 ## The list is prepared again at every key
 
