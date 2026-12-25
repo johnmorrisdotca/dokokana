@@ -22,9 +22,9 @@ export function PlayerSearch({ players, onPick }) {
 | プロパティ | 内容 |
 | --- | --- |
 | `items`、`entry` | 一覧と、各項目の検索対象 |
-| `label` | 入力欄の名前（画面に表示されます） |
+| `label` | 入力欄のラベル（画面に表示されます） |
 | `onSelect(item, index)` | 候補を選んだときに呼ばれます |
-| `language` | 部品が使う言葉。`"en"` か `"ja"` |
+| `language` | 表示や読み上げの言語。`"en"` か `"ja"` |
 | `limit`、`typos` | 候補の最大数（初期値は10）、打ち間違いを探すかどうか |
 | `renderItem(found)` | 候補の行を自分で作る |
 | `className`、`inputProps` | スタイルと入力欄の設定 |

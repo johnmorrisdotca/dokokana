@@ -50,7 +50,7 @@ const compared = [
     id: "five",
     note: word(
       `Right person in the first five, %. ${quality.listed.toLocaleString("en")} people known for something other than sport, ${quality.searched} searched for. Every tool has the same names and readings, with both name orders.`,
-      `探している人が上位5件に入った割合（％）。スポーツ以外で知られる人物${quality.listed.toLocaleString("en")}人の一覧で、${quality.searched}人を検索。どのツールにも同じ名前と読み方を、「姓・名」と「名・姓」の両方の順で渡しています。`,
+      `探している人が上位5件に入った割合（％）。スポーツ以外で知られる人物${quality.listed.toLocaleString("en")}人の一覧で、${quality.searched.toLocaleString("en")}人を検索。どのツールにも同じ名前と読み方を、「姓・名」と「名・姓」の両方の順で渡しています。`,
     ),
     heads: heads(way, TOOL_HEADS),
     rows: [
@@ -142,9 +142,9 @@ const prepared = (id, readings, note) => ({
   id,
   note,
   heads: heads(word("Way of typing", "入力の仕方"), [
-    word("Fuse.js alone", "Fuse.jsのみ"),
+    word("Fuse.js alone", "Fuse.js単体"),
     word("Fuse.js, prepared names", "Fuse.js＋準備した名前"),
-    word("MiniSearch alone", "MiniSearchのみ"),
+    word("MiniSearch alone", "MiniSearch単体"),
     word("MiniSearch, prepared names", "MiniSearch＋準備した名前"),
   ]),
   rows: [
@@ -153,7 +153,7 @@ const prepared = (id, readings, note) => ({
       ["random syllables", "でたらめな音節"],
       ["random letters", "でたらめな英字"],
       ["random kana", "でたらめなかな"],
-    ].map(([en, ja]) => row(`Nonsense shown: ${en}`, `表示されたもの：${ja}`, PREPARED.map((t) => number(Math.round(quality.prepared[`${readings}-${t}`].nonsense[en] * 10) / 10, "")))),
+    ].map(([en, ja]) => row(`Nonsense shown: ${en}`, `でたらめな入力で表示：${ja}`, PREPARED.map((t) => number(Math.round(quality.prepared[`${readings}-${t}`].nonsense[en] * 10) / 10, "")))),
   ],
 });
 
@@ -217,7 +217,7 @@ function lost() {
     id: "lost",
     note: word(
       "Every figure here where another tool does better than Dokokana.",
-      "このページの数値のうち、ほかのツールがDokokanaより良いものすべて。",
+      "このページの数値のうち、ほかのツールのほうがDokokanaより良いものをすべて挙げます。",
     ),
     heads: heads(word("What", "項目"), [word("Dokokana", "Dokokana"), word("Best other", "ほかで最も良い値"), word("Tool", "ツール")]),
     rows: lines,
@@ -232,7 +232,7 @@ export const tables = [
     "given",
     word(
       "A site with kana readings: the tool alone is given the written name and the reading, and then every string Dokokana prepares from them. First five, %; nonsense is the share that showed anything.",
-      "かなの読み方があるサイトの場合。ツールのみには表記と読み方を渡し、次にDokokanaがそこから準備した文字列をすべて渡します。上位5件の割合（％）。でたらめな入力は、何か表示された割合です。",
+      "かなの読み方があるサイトの場合。まずツール単体に表記と読み方を渡し、次に、Dokokanaがそこから準備した文字列もすべて渡します。上位5件の割合（％）。でたらめな入力は、何か表示された割合です。",
     ),
   ),
   prepared(
@@ -240,7 +240,7 @@ export const tables = [
     "built",
     word(
       "A site with written names only: the tool alone is given the name, and then every string Dokokana prepares, readings included. First five, %; nonsense is the share that showed anything.",
-      "表記しかないサイトの場合。ツールのみには名前を渡し、次にDokokanaが読み方を調べて準備した文字列をすべて渡します。上位5件の割合（％）。でたらめな入力は、何か表示された割合です。",
+      "表記しかないサイトの場合。まずツール単体に名前を渡し、次に、Dokokanaが読み方を調べて準備した文字列もすべて渡します。上位5件の割合（％）。でたらめな入力は、何か表示された割合です。",
     ),
   ),
 ];

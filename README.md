@@ -49,7 +49,7 @@ import { DokokanaCombobox } from "@johnmorrisdotca/dokokana/react";
 
 It follows the WAI-ARIA combobox pattern, works with the keyboard and a screen reader, leaves Enter to the input method while Japanese is being typed, speaks English or Japanese, and sets no style on your page.
 
-WAI-ARIAのコンボボックスのパターンに沿っていて、キーボードと読み上げソフトで使えます。日本語の変換中のEnterキーは確定に使われ、候補は選ばれません。部品が使う言葉は英語と日本語に対応しています。ページの見た目は変えません。
+WAI-ARIAのコンボボックスのパターンに沿っていて、キーボードと読み上げソフトで使えます。日本語の変換中のEnterキーは確定に使われ、候補は選ばれません。表示や読み上げの文言は、英語と日本語に対応しています。ページの見た目は変えません。
 
 ## Readings / 読み方
 
@@ -120,7 +120,7 @@ Every figure here where another tool does better than Dokokana.
 
 <!-- bench:lost:ja -->
 
-このページの数値のうち、ほかのツールがDokokanaより良いものすべて。
+このページの数値のうち、ほかのツールのほうがDokokanaより良いものをすべて挙げます。
 
 | 項目 | Dokokana | ほかで最も良い値 | ツール |
 | --- | ---: | ---: | --- |
@@ -190,7 +190,7 @@ Right person in the first five, %. 1,000 people known for something other than s
 
 <!-- bench:five:ja -->
 
-探している人が上位5件に入った割合（％）。スポーツ以外で知られる人物1,000人の一覧で、1000人を検索。どのツールにも同じ名前と読み方を、「姓・名」と「名・姓」の両方の順で渡しています。
+探している人が上位5件に入った割合（％）。スポーツ以外で知られる人物1,000人の一覧で、1,000人を検索。どのツールにも同じ名前と読み方を、「姓・名」と「名・姓」の両方の順で渡しています。
 
 | 入力の仕方 | Dokokana | Fuse.js | Fuse.js（推奨設定） | uFuzzy | uFuzzy（推奨設定） | MiniSearch | MiniSearch（推奨設定） |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
