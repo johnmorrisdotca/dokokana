@@ -15,6 +15,8 @@ export function PlayerSearch({ players, onPick }) {
 }
 ```
 
+The module says `"use client"`, for the Next.js App Router. `onSelect` and `entry` are functions, so pass them from a client component.
+
 Keep `items` and `entry` the same between renders, or the list is prepared again each time.
 
 | Property | What it does |
@@ -29,13 +31,13 @@ Keep `items` and `entry` the same between renders, or the list is prepared again
 
 ## Keys
 
-Down and Up move through the rows, Enter chooses, Escape closes the list and a second Escape clears the box.
+Down and Up move through the rows, Enter chooses, Escape closes the list and a second Escape clears the box. With no list to close and nothing to clear, Escape is left to the page, so a dialog around the box can close. The highlight stays with its item when `items` changes.
 
 While Japanese is being typed, those keys belong to the input method: Enter confirms the word and chooses nothing. Results follow as you type, before the word is confirmed.
 
 ## Screen readers
 
-The box is a `combobox` with a `listbox` under it, and the number of results is announced.
+The box is a `combobox` with a `listbox` under it, and the number of matches is announced, all of them, not only the rows that are listed.
 
 ## Styles
 

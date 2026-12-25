@@ -15,13 +15,16 @@ export function markdown(id, language) {
   if (!table) throw new Error(`There is no table called ${id}`);
   const { note, heads, rows } = inLanguage(table, language);
   const line = (cells) => `| ${cells.join(" | ")} |`;
-  return [
-    note,
-    "",
-    line(heads),
-    line(heads.map((_, i) => (i === 0 || typeof rows[0]?.cells[i]?.value === "string" ? "---" : "---:"))),
-    ...rows.map(({ cells, ours }) => line(cells.map((one, i) => (ours && i === 0 ? `**${one.words}**` : one.words)))),
-  ].join("\n");
+  const block = (keep) =>
+    [
+      line(keep.map((i) => heads[i])),
+      line(keep.map((i) => (i === 0 || Number.isNaN(Number.parseFloat(rows[0]?.cells[i]?.words)) ? "---" : "---:"))),
+      ...rows.map(({ cells, ours }) => line(keep.map((i) => (ours && i === 0 ? `**${cells[i].words}**` : cells[i].words)))),
+    ].join("\n");
+  // A table with a column for every tool is printed in two parts, the other fuzzy matchers first.
+  const all = heads.map((_, i) => i);
+  const parts = all.length > 8 ? [all.slice(0, 8), [0, 1, ...all.slice(8)]] : [all];
+  return [note, ...parts.map(block)].join("\n\n");
 }
 
 export const fill = (page, language) =>

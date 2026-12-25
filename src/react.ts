@@ -1,3 +1,4 @@
+"use client";
 // A search box with a list under it, after the WAI-ARIA combobox pattern. It sets no styles but the ones that hide the
 // spoken result count.
 import {
@@ -7,11 +8,13 @@ import {
   type KeyboardEvent,
   type ReactElement,
   type ReactNode,
+  useEffect,
   useId,
   useMemo,
+  useRef,
   useState,
 } from "react";
-import { type CreateOptions, createSearch, type Entry, type Found, type SearchOptions } from "./search.js";
+import { type CreateOptions, createSearch, type Entry, type Found, prepareSearch, type SearchOptions } from "./search.js";
 
 /**
  * Searches a list as a query changes, for a site that draws its own list. Keep `items` and `options.entry` the same
@@ -105,12 +108,20 @@ function marked(text: string, ranges: readonly [number, number][]): ReactNode[] 
 export function DokokanaCombobox<T = string | Entry>(props: DokokanaComboboxProps<T>): ReactElement {
   const { items, entry, label, onSelect, language = "en", renderItem, className, inputProps = {} } = props;
   const id = useId();
+  const inputId = inputProps.id ?? `${id}-input`;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(-1);
-  const results = useDokokana(items, query, { entry, limit: props.limit ?? 10, typos: props.typos });
+  // The highlight belongs to an item, so that it stays with it when the list changes.
+  const [active, setActive] = useState<{ item: T; place: number } | null>(null);
+  const { limit = 10, typos } = props;
+  const search = useMemo(() => prepareSearch(items, { entry }), [items, entry]);
+  const { total, results } = useMemo(() => search(query, { limit, typos }), [search, query, limit, typos]);
   const shown = open && query.trim() !== "";
-  const at = shown && active < results.length ? active : -1;
+  const at = !shown || !active ? -1 : results[active.place]?.item === active.item ? active.place : results.findIndex((found) => found.item === active.item);
+  const listbox = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    listbox.current?.children[at]?.scrollIntoView({ block: "nearest" });
+  }, [at]);
   const written = (item: T): string => {
     const value = entry ? entry(item) : (item as string | Entry);
     return typeof value === "string" ? value : value.text;
@@ -119,7 +130,7 @@ export function DokokanaCombobox<T = string | Entry>(props: DokokanaComboboxProp
   function choose(found: Found<T>): void {
     setQuery(written(found.item));
     setOpen(false);
-    setActive(-1);
+    setActive(null);
     onSelect(found.item, found.index);
   }
 
@@ -134,32 +145,34 @@ export function DokokanaCombobox<T = string | Entry>(props: DokokanaComboboxProp
       setOpen(true);
       const from = at < 0 && step < 0 ? 0 : at;
       const next = shown ? (from + step + results.length) % results.length : step > 0 ? 0 : results.length - 1;
-      setActive(next);
-      document.getElementById(`${id}-${next}`)?.scrollIntoView({ block: "nearest" });
+      setActive({ item: (results[next] as Found<T>).item, place: next });
     } else if (event.key === "Enter" && at >= 0) {
       event.preventDefault();
       choose(results[at] as Found<T>);
     } else if (event.key === "Escape") {
+      // With no list to close and nothing to clear, the key is left to whatever stands around the box.
+      const close = shown && results.length > 0;
+      if (!close && !query) return;
       event.preventDefault();
-      if (shown) setOpen(false);
+      if (close) setOpen(false);
       else setQuery("");
-      setActive(-1);
+      setActive(null);
     }
   }
 
   const words = WORDS[language];
-  const count = results.length === 0 ? words.none : results.length === 1 ? words.one : words.many;
+  const count = total === 0 ? words.none : total === 1 ? words.one : words.many;
 
   return createElement(
     "div",
     { className },
-    createElement("label", { id: `${id}-label`, htmlFor: `${id}-input` }, label),
+    createElement("label", { id: `${id}-label`, htmlFor: inputId }, label),
     createElement("input", {
       type: "text",
       autoComplete: "off",
       spellCheck: false,
       ...inputProps,
-      id: `${id}-input`,
+      id: inputId,
       role: "combobox",
       "aria-autocomplete": "list",
       "aria-expanded": shown && results.length > 0,
@@ -170,7 +183,7 @@ export function DokokanaCombobox<T = string | Entry>(props: DokokanaComboboxProp
         inputProps.onChange?.(event);
         setQuery(event.currentTarget.value);
         setOpen(true);
-        setActive(-1);
+        setActive(null);
       },
       onKeyDown: key,
       onBlur: (event) => {
@@ -180,7 +193,7 @@ export function DokokanaCombobox<T = string | Entry>(props: DokokanaComboboxProp
     }),
     createElement(
       "ul",
-      { id: `${id}-list`, role: "listbox", hidden: !(shown && results.length), "aria-labelledby": `${id}-label` },
+      { ref: listbox, id: `${id}-list`, role: "listbox", hidden: !(shown && results.length), "aria-labelledby": `${id}-label` },
       (shown ? results : []).map((found, i) =>
         createElement(
           "li",
@@ -197,6 +210,6 @@ export function DokokanaCombobox<T = string | Entry>(props: DokokanaComboboxProp
         ),
       ),
     ),
-    createElement("div", { role: "status", style: HIDDEN }, shown ? count.replace("{n}", String(results.length)) : ""),
+    createElement("div", { role: "status", style: HIDDEN }, shown ? count.replace("{n}", String(total)) : ""),
   );
 }

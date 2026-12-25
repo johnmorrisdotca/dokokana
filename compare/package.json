@@ -2,9 +2,12 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@leeoniya/ufuzzy": "1.0.19",
+    "fuse.js": "7.5.0",
     "jsmigemo": "0.5.2",
     "kanasearch": "1.0.1",
     "match-sorter": "8.4.3",
+    "minisearch": "7.3.0",
     "wanakana": "5.3.1"
   }
 }

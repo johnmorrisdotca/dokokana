@@ -1,6 +1,9 @@
 {
  "page": {
-  "dokokana": 3840,
+  "dokokana": 4788,
+  "fuse": 9623,
+  "ufuzzy": 4282,
+  "minisearch": 6092,
   "wanakana": 4825,
   "match-sorter": 3840,
   "jsmigemo": 8418,

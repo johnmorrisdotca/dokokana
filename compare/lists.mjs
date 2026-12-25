@@ -20,8 +20,11 @@ const shuffle = (r, a) => {
 };
 const data = (name) => new URL(`./data/${name}`, import.meta.url);
 
-/** Athletes from Wikidata, without the 1,000 the rules were written on. Most widely written about first. */
-export function athletes(size = 1000) {
+/**
+ * Athletes from Wikidata, without the 1,000 the rules were written on. Most widely written about first. The first
+ * 1,000 are the list the figures are measured on; `skip` 1,000 to work on names that are not in it.
+ */
+export function athletes(size = 1000, skip = 0) {
   const all = Object.values(JSON.parse(readFileSync(data("athletes-raw.json")))).filter(
     (a) =>
       /^[\u3400-\u9fff々ヶノケ\s　]+$/.test(a.ja) &&
@@ -30,7 +33,7 @@ export function athletes(size = 1000) {
   );
   const rest = shuffle(rng(1), all).slice(1000);
   return shuffle(rng(2), rest)
-    .slice(0, size)
+    .slice(skip, skip + size)
     .sort((a, b) => b.n - a.n)
     .map((a) => {
       const [given, family] = a.en.split(" ");

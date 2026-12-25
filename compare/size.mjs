@@ -8,6 +8,9 @@ import { athletes } from "./lists.mjs";
 const gz = (bytes) => gzipSync(bytes, { level: 9 }).length;
 const entries = {
   dokokana: ["export { createSearch } from './dist/index.js'", ".."],
+  fuse: ["export { default } from 'fuse.js'", "."],
+  ufuzzy: ["export { default } from '@leeoniya/ufuzzy'", "."],
+  minisearch: ["export { default } from 'minisearch'", "."],
   wanakana: ["export { toHiragana, toRomaji } from 'wanakana'", "."],
   "match-sorter": ["export { matchSorter } from 'match-sorter'", "."],
   jsmigemo: ["export { Migemo, CompactDictionary } from 'jsmigemo'", "."],

@@ -1,5 +1,5 @@
 import { closest } from "@johnmorrisdotca/ludishtein/small";
-import { fold, plain, queryForms } from "./fold.js";
+import { both, plain, queryForms, short, typed } from "./fold.js";
 
 /**
  * A name in the site's list, with what the site knows about how it is read.
@@ -104,29 +104,43 @@ export interface CreateOptions<T> extends SearchOptions {
  */
 export type Search<T> = (query: string, options?: SearchOptions) => Found<T>[];
 
-const SPACES = /[\s　]+/;
+/** What stands between two names: spaces, commas, the middle dot and the equals sign some foreign names are written with. */
+const BETWEEN = /[\s,，、・･·=＝]+/;
 const list = (value: string | readonly string[]) => (typeof value === "string" ? [value] : value);
 
-/** The parts of a name in either order, each alone and all together. */
-function addName(segments: Set<string>, parts: readonly string[]): void {
-  for (const part of parts) segments.add(fold(part));
-  segments.add(fold(parts.join("")));
-  if (parts.length === 2) segments.add(fold(`${parts[1]}${parts[0]}`));
+/** Every name an entry holds, each as its parts. */
+function names(entry: Entry): string[][] {
+  const split = (text: string) => text.split(BETWEEN).filter(Boolean);
+  const out = [split(entry.text), ...list(entry.latin ?? []).map(split)];
+  const reading = entry.reading;
+  if (typeof reading === "string") out.push(split(reading));
+  else if (reading)
+    out.push(...reading.reduce<string[][]>((all, choices) => all.flatMap((a) => choices.map((b) => [...a, b])), [[]]));
+  return out;
 }
 
-/** Every form of an entry that a query is compared with, between bars. */
-function prepare(entry: Entry): string {
-  const segments = new Set<string>();
-  addName(segments, entry.text.split(SPACES));
-  for (const latin of list(entry.latin ?? [])) addName(segments, latin.split(SPACES));
-  const reading = entry.reading;
-  if (typeof reading === "string") addName(segments, reading.split(SPACES));
-  else if (reading) {
-    const names = reading.reduce<string[][]>((all, choices) => all.flatMap((a) => choices.map((b) => [...a, b])), [[]]);
-    for (const parts of names) addName(segments, parts);
+/**
+ * The forms of an entry that a query is compared with, between bars: folded, and as they would be typed. Each part of
+ * a name alone, all together, and two parts in the other order. The second is empty when nothing differs.
+ */
+function prepare(all: readonly string[][]): [string, string] {
+  const folded = new Set<string>();
+  const spelled = new Set<string>();
+  const add = (text: string) => {
+    const [one, two] = both(text);
+    folded.add(one);
+    spelled.add(two).add(short(two));
+  };
+  for (const parts of all) {
+    for (const part of parts) add(part);
+    add(parts.join(""));
+    if (parts.length === 2) add(`${parts[1]}${parts[0]}`);
   }
-  segments.delete("");
-  return `|${[...segments].join("|")}|`;
+  folded.delete("");
+  spelled.delete("");
+  const first = `|${[...folded].join("|")}|`;
+  const second = `|${[...spelled].join("|")}|`;
+  return [first, first === second ? "" : second];
 }
 
 /** Where the typed letters stand in the text itself. */
@@ -134,7 +148,8 @@ function rangesIn(text: string, query: string): [number, number][] {
   let folded = "";
   const at: [number, number][] = [];
   let offset = 0;
-  for (const character of text) {
+  // A letter and the voicing marks after it are read as one, as in ｶﾞ.
+  for (const [character] of text.matchAll(/[\s\S][\p{M}ﾞﾟ]*/gu)) {
     for (const unit of plain(character).split("")) {
       folded += unit;
       at.push([offset, offset + character.length]);
@@ -142,7 +157,7 @@ function rangesIn(text: string, query: string): [number, number][] {
     offset += character.length;
   }
   const whole = plain(query);
-  const words = folded.includes(whole) ? [whole] : query.split(SPACES).map(plain);
+  const words = folded.includes(whole) ? [whole] : query.split(BETWEEN).map(plain);
   const ranges: [number, number][] = [];
   for (const word of words) {
     const start = word ? folded.indexOf(word) : -1;
@@ -152,6 +167,101 @@ function rangesIn(text: string, query: string): [number, number][] {
 }
 
 const KINDS = ["whole", "start", "inside"] as const;
+
+/** As `createSearch`, and says how many matched before the limit cut the list. */
+export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>) {
+  const read = options.entry ?? ((item: T) => item as string | Entry);
+  const entries = items.map((item) => {
+    const entry = read(item);
+    return typeof entry === "string" ? { text: entry } : entry;
+  });
+  const prepared: string[] = [];
+  // The same forms as they would be typed, kept only where that differs.
+  const spelled: string[] = [];
+  for (const entry of entries) {
+    const [one, two] = prepare(names(entry));
+    prepared.push(one);
+    spelled.push(two);
+  }
+  const asTyped = (i: number) => spelled[i] || (prepared[i] as string);
+
+  const found = (index: number, match: MatchKind, query: string): Found<T> => ({
+    item: items[index] as T,
+    index,
+    match,
+    get ranges() {
+      return rangesIn((entries[index] as Entry).text, query);
+    },
+  });
+
+  /** With `most` mistakes, at least one of most * 2 + 1 pieces of the query is untouched, so the rest can be skipped. */
+  function mistaken(folded: string, raw: string, most: number): number[] {
+    const count = most * 2 + 1;
+    // A mistake can break a spelling rule ("chziaki"), so the letters as typed are compared as well.
+    const versus = (query: string, forms: (i: number) => string) => {
+      const cut = (k: number) => Math.floor((k * query.length) / count);
+      const pieces = Array.from({ length: count }, (_, k) => query.slice(cut(k), cut(k + 1))).filter(Boolean);
+      return { query, pieces, forms };
+    };
+    const tries = [versus(folded, (i) => prepared[i] as string), versus(raw, asTyped)];
+    const out: [number, number][] = [];
+    const swaps = { swaps: true };
+    for (let i = 0; i < prepared.length; i++) {
+      let best = Infinity;
+      for (const { query, pieces, forms } of tries) {
+        // The second comparison is the first over again when nothing differs.
+        if (query === folded && forms === asTyped && !spelled[i]) continue;
+        const hay = forms(i);
+        if (!pieces.some((piece) => hay.includes(piece))) continue;
+        const size = query.length;
+        const segments = hay.split("|").filter((s) => s.length >= size - most);
+        // A whole name comes before the start of a longer one, which is still being typed. A letter may be missing
+        // from that start or added to it, so it is tried one shorter and one longer too.
+        const whole = closest(query, segments.filter((s) => s.length <= size + most), most, swaps);
+        const longer = segments.filter((s) => s.length > size);
+        const start = closest(query, longer.map((s) => s.slice(0, size)), most, swaps);
+        const other = closest(query, longer.flatMap((s) => [s.slice(0, size - 1), s.slice(0, size + 1)]), most, swaps);
+        best = Math.min(
+          best,
+          whole ? whole.distance * 2 : Infinity,
+          start ? start.distance * 2 + 1 : Infinity,
+          other ? other.distance * 2 + 1.5 : Infinity,
+        );
+      }
+      if (best < Infinity) out.push([i, best]);
+    }
+    return out.sort((a, b) => a[1] - b[1] || a[0] - b[0]).map(([i]) => i);
+  }
+
+  return (query: string, asked: SearchOptions = {}): { total: number; results: Found<T>[] } => {
+    const forms = queryForms(query);
+    if (forms.length === 0) return { total: 0, results: [] };
+    const raw = typed(query);
+    const tiers: number[][] = [[], [], []];
+    for (let i = 0; i < prepared.length; i++) {
+      const hay = prepared[i] as string;
+      let best = 3;
+      for (const form of forms) {
+        if (!hay.includes(form)) continue;
+        // Two Latin letters in the middle of a word say too little.
+        const inside = form.length > 2 || !/^[a-z]+$/.test(form) ? 2 : 3;
+        best = Math.min(best, hay.includes(`|${form}|`) ? 0 : hay.includes(`|${form}`) ? 1 : inside);
+      }
+      if (best < 3) (tiers[best] as number[]).push(i);
+    }
+    // かな and かんな are one form: the one spelled as typed comes first.
+    const exact = (i: number) => Number(asTyped(i).includes(`|${raw}|`));
+    (tiers[0] as number[]).sort((a, b) => exact(b) - exact(a));
+    let hits = tiers.flatMap((tier, kind) => tier.map((i) => [i, KINDS[kind] as MatchKind] as const));
+    const first = forms[0] as string;
+    const typos = asked.typos ?? options.typos ?? true;
+    if (hits.length === 0 && typos && first.length >= 4 && /^[a-z]+$/.test(first))
+      hits = mistaken(first, raw, first.length >= 10 ? 2 : 1).map((i) => [i, "typo"] as const);
+    const limit = asked.limit ?? options.limit;
+    const kept = limit === undefined ? hits : hits.slice(0, limit);
+    return { total: hits.length, results: kept.map(([i, match]) => found(i, match, query)) };
+  };
+}
 
 /**
  * Prepares a list and returns a function that searches it. Items of the same kind of match keep the order of the
@@ -170,64 +280,6 @@ const KINDS = ["whole", "start", "inside"] as const;
  * ```
  */
 export function createSearch<T = string | Entry>(items: readonly T[], options: CreateOptions<T> = {}): Search<T> {
-  const read = options.entry ?? ((item: T) => item as string | Entry);
-  const entries = items.map((item) => {
-    const entry = read(item);
-    return typeof entry === "string" ? { text: entry } : entry;
-  });
-  const prepared = entries.map(prepare);
-
-  const found = (index: number, match: MatchKind, query: string): Found<T> => ({
-    item: items[index] as T,
-    index,
-    match,
-    get ranges() {
-      return rangesIn((entries[index] as Entry).text, query);
-    },
-  });
-
-  /** With `most` mistakes, at least one of most * 2 + 1 pieces of the query is untouched, so the rest can be skipped. */
-  function mistaken(query: string, most: number): number[] {
-    const count = most * 2 + 1;
-    const cut = (k: number) => Math.floor((k * query.length) / count);
-    const pieces = Array.from({ length: count }, (_, k) => query.slice(cut(k), cut(k + 1))).filter(Boolean);
-    const out: [number, number][] = [];
-    const swaps = { swaps: true };
-    for (let i = 0; i < prepared.length; i++) {
-      const forms = prepared[i] as string;
-      if (!pieces.some((piece) => forms.includes(piece))) continue;
-      const segments = forms.split("|").filter((s) => s.length >= query.length - most);
-      // A whole name comes before the start of a longer one, which is still being typed.
-      const whole = closest(query, segments.filter((s) => s.length <= query.length + most), most, swaps);
-      const starts = segments.filter((s) => s.length > query.length).map((s) => s.slice(0, query.length));
-      const start = closest(query, starts, most, swaps);
-      const best = Math.min(whole ? whole.distance * 2 : Infinity, start ? start.distance * 2 + 1 : Infinity);
-      if (best < Infinity) out.push([i, best]);
-    }
-    return out.sort((a, b) => a[1] - b[1] || a[0] - b[0]).map(([i]) => i);
-  }
-
-  return (query, asked = {}) => {
-    const forms = queryForms(query);
-    if (forms.length === 0) return [];
-    const tiers: number[][] = [[], [], []];
-    for (let i = 0; i < prepared.length; i++) {
-      const hay = prepared[i] as string;
-      let best = 3;
-      for (const form of forms) {
-        if (!hay.includes(form)) continue;
-        // Two Latin letters in the middle of a word say too little.
-        const inside = form.length > 2 || !/^[a-z]+$/.test(form) ? 2 : 3;
-        best = Math.min(best, hay.includes(`|${form}|`) ? 0 : hay.includes(`|${form}`) ? 1 : inside);
-      }
-      if (best < 3) (tiers[best] as number[]).push(i);
-    }
-    let results = tiers.flatMap((tier, kind) => tier.map((i) => found(i, KINDS[kind] as MatchKind, query)));
-    const first = forms[0] as string;
-    const typos = asked.typos ?? options.typos ?? true;
-    if (results.length === 0 && typos && first.length >= 4 && /^[a-z]+$/.test(first))
-      results = mistaken(first, first.length >= 10 ? 2 : 1).map((i) => found(i, "typo", query));
-    const limit = asked.limit ?? options.limit;
-    return limit === undefined ? results : results.slice(0, limit);
-  };
+  const search = prepareSearch(items, options);
+  return (query, asked) => search(query, asked).results;
 }

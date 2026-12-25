@@ -25,7 +25,7 @@ function score(find, list, targets, way, r) {
 const list = athletes();
 const targets = list.filter((_, i) => i % 4 === 0);
 const given = list.map((a) => ({ text: a.text, reading: a.kana }));
-const out = { athletes: list.length, searched: targets.length, given: {}, kept: {}, nonsense: {}, built: {}, oneOrder: {} };
+const out = { athletes: list.length, searched: targets.length, given: {}, kept: {}, keptKana: {}, nonsense: {}, built: {}, oneOrder: {} };
 const reader = await createReader();
 const rich = await createReader({ dictionary: dictionaryReadings });
 const built = list.map((a) => reader.entry(a.text));
@@ -35,17 +35,20 @@ for (const [name, make] of Object.entries(tools())) {
   const find = make(given);
   out.given[name] = {};
   for (const [id, [, , way]] of Object.entries(ways)) out.given[name][id] = score(find, list, targets, way, rng(7));
-  let keys = 0;
-  let kept = 0;
-  for (const a of targets.slice(0, 120)) {
-    const q = ways.english[2](a);
-    for (let n = 2; n <= q.length; n++) {
-      if (q[n - 1] === " ") continue;
-      keys++;
-      if (find(q.slice(0, n)).some((i) => list[i].text === a.text)) kept++;
+  // Typed a key at a time: the English spelling, and the kana reading as an input method sends it.
+  for (const [field, way] of [["kept", ways.english[2]], ["keptKana", ways.hiragana[2]]]) {
+    let keys = 0;
+    let kept = 0;
+    for (const a of targets.slice(0, 120)) {
+      const q = way(a);
+      for (let n = 2; n <= q.length; n++) {
+        if (q[n - 1] === " ") continue;
+        keys++;
+        if (find(q.slice(0, n)).some((i) => list[i].text === a.text)) kept++;
+      }
     }
+    out[field][name] = percent(kept, keys);
   }
-  out.kept[name] = percent(kept, keys);
   out.nonsense[name] = Object.fromEntries(
     Object.entries(nonsense(rng(11), 200)).map(([kind, qs]) => [kind, percent(qs.filter((q) => find(q).length).length, qs.length)]),
   );

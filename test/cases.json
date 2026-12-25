@@ -2,7 +2,7 @@
  "version": 1,
  "rules": {
   "kana": "あa いi うu えe おo かka きki くku けke こko がga ぎgi ぐgu げge ごgo さsa しsi すsu せse そso ざza じzi ずzu ぜze ぞzo たta ちti つtu てte とto だda ぢzi づzu でde どdo なna にni ぬnu ねne のno はha ひhi ふhu へhe ほho ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa ゐi ゑe をo んn ぁa ぃi ぅu ぇe ぉo ゔvu ゃya ゅyu ょyo ゎwa ゕka ゖke",
-  "variants": "﨑崎髙高濵浜濱浜邊辺邉辺齋斉齊斉斎斉澤沢櫻桜廣広國国嶋島嶌島德徳眞真龍竜瀨瀬冨富槗橋",
+  "variants": "﨑崎髙高濵浜濱浜邊辺邉辺齋斉齊斉斎斉澤沢櫻桜廣広國国嶋島嶌島德徳眞真龍竜瀨瀬冨富槗橋𠮷吉栁柳桒桑嵜崎舘館峯峰籔藪鷗鴎曾曽惠恵榮栄瀧滝曻昇兒児靑青淸清靜静豐豊應応壽寿寬寛彌弥來来關関實実會会藏蔵條条總総淺浅穗穂禮礼鄕郷黑黒增増燿耀內内戶戸步歩每毎藝芸傳伝萬万與与圓円學学寶宝麥麦螢蛍濟済嶽岳",
   "spellings": [
    [
     "tch",
@@ -69,6 +69,10 @@
     "o"
    ],
    [
+    "l+",
+    "r"
+   ],
+   [
     "m(?=[bpm])",
     "n"
    ],
@@ -125,6 +129,41 @@
    [
     "c$",
     "t"
+   ]
+  ],
+  "pending": "きぎしじちぢにひびぴみり",
+  "hepburn": [
+   [
+    "sy(?=[auo])",
+    "sh"
+   ],
+   [
+    "ty(?=[auo])",
+    "ch"
+   ],
+   [
+    "zy(?=[auo])",
+    "j"
+   ],
+   [
+    "si",
+    "shi"
+   ],
+   [
+    "ti",
+    "chi"
+   ],
+   [
+    "tu",
+    "tsu"
+   ],
+   [
+    "hu",
+    "fu"
+   ],
+   [
+    "zi",
+    "ji"
    ]
   ]
  },
@@ -308,6 +347,34 @@
   {
    "input": "ジェーン",
    "form": "zien"
+  },
+  {
+   "input": "𠮷田",
+   "form": "吉田"
+  },
+  {
+   "input": "栁田 惠",
+   "form": "柳田恵"
+  },
+  {
+   "input": "Tanaka, Masami",
+   "form": "tanakamasami"
+  },
+  {
+   "input": "ジョン・スミス",
+   "form": "zyonsumisu"
+  },
+  {
+   "input": "ｶﾞﾝﾀﾞ",
+   "form": "ganda"
+  },
+  {
+   "input": "Allen",
+   "form": "aren"
+  },
+  {
+   "input": "a|b",
+   "form": "ab"
   }
  ],
  "queryForms": [
@@ -381,6 +448,96 @@
   {
    "input": "",
    "forms": []
+  },
+  {
+   "input": "くりはらし",
+   "forms": [
+    "kuriharasi",
+    "kuriharasy"
+   ]
+  },
+  {
+   "input": "よしだじ",
+   "forms": [
+    "yosidazi",
+    "yosidazy"
+   ]
+  },
+  {
+   "input": "ふじたり",
+   "forms": [
+    "huzitari",
+    "huzitary"
+   ]
+  },
+  {
+   "input": "ナカノキ",
+   "forms": [
+    "nakanoki",
+    "nakanoky"
+   ]
+  },
+  {
+   "input": "まっち",
+   "forms": [
+    "matti",
+    "matty"
+   ]
+  },
+  {
+   "input": "し",
+   "forms": [
+    "si",
+    "sy"
+   ]
+  },
+  {
+   "input": "shi",
+   "forms": [
+    "si"
+   ]
+  },
+  {
+   "input": "|",
+   "forms": []
+  }
+ ],
+ "typed": [
+  {
+   "input": "しみず",
+   "form": "shimizu"
+  },
+  {
+   "input": "じゅんいち",
+   "form": "junichi"
+  },
+  {
+   "input": "ちあき",
+   "form": "chiaki"
+  },
+  {
+   "input": "ふみこ",
+   "form": "fumiko"
+  },
+  {
+   "input": "ジョン",
+   "form": "jon"
+  },
+  {
+   "input": "shimizu",
+   "form": "shimizu"
+  },
+  {
+   "input": "Tōkyō",
+   "form": "tokyo"
+  },
+  {
+   "input": "kanna",
+   "form": "kanna"
+  },
+  {
+   "input": "かんな",
+   "form": "kanna"
   }
  ],
  "list": [
@@ -426,6 +583,47 @@
   {
    "text": "山田 太郎",
    "latin": "Taro Yamada"
+  },
+  {
+   "text": " 吉野 花子 ",
+   "reading": " よしの はなこ "
+  },
+  {
+   "text": "𠮷田 沙保里",
+   "reading": "よしだ さおり"
+  },
+  {
+   "text": "Jane Doe",
+   "latin": "Doe, Jane"
+  },
+  {
+   "text": "ジョン・スミス"
+  },
+  {
+   "text": "栗原 修二",
+   "reading": "くりはら しゅうじ"
+  },
+  {
+   "text": "栗原 史朗",
+   "reading": "くりはら しろう"
+  },
+  {
+   "text": "かんな"
+  },
+  {
+   "text": "かな"
+  },
+  {
+   "text": "伊藤 文子",
+   "reading": "いとう ふみこ"
+  },
+  {
+   "text": "楠原 千秋",
+   "reading": "くすはら ちあき"
+  },
+  {
+   "text": "九里 亜蓮",
+   "reading": "くり あれん"
   }
  ],
  "search": [
@@ -490,6 +688,10 @@
     ],
     [
      1,
+     "typo"
+    ],
+    [
+     3,
      "typo"
     ]
    ]
@@ -667,6 +869,148 @@
      "typo"
     ]
    ]
+  },
+  {
+   "query": "tnakama",
+   "found": [
+    [
+     0,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "tanakmas",
+   "found": [
+    [
+     0,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "はなこよしの",
+   "found": [
+    [
+     9,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "hanako yoshino",
+   "found": [
+    [
+     9,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "吉田",
+   "found": [
+    [
+     10,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "jane doe",
+   "found": [
+    [
+     11,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "doe, jane",
+   "found": [
+    [
+     11,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "すみすじょん",
+   "found": [
+    [
+     12,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "くりはらし",
+   "found": [
+    [
+     13,
+     "start"
+    ],
+    [
+     14,
+     "start"
+    ]
+   ]
+  },
+  {
+   "query": "かな",
+   "found": [
+    [
+     16,
+     "whole"
+    ],
+    [
+     15,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "kanna",
+   "found": [
+    [
+     15,
+     "whole"
+    ],
+    [
+     16,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "kuri allen",
+   "found": [
+    [
+     19,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "ito umiko",
+   "found": [
+    [
+     17,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "kusuhara chziaki",
+   "found": [
+    [
+     18,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "|",
+   "found": []
   },
   {
    "query": "nozo",

@@ -1,9 +1,13 @@
 // Each tool the way its own documentation says, given the same names and readings. A sensible site adds both name
-// orders, so every tool gets them.
+// orders, so every tool gets them. A name ending in "-set" is that tool with the settings its documentation advises
+// for this kind of search; without it, the settings it starts with.
 import { readFileSync } from "node:fs";
+import uFuzzy from "@leeoniya/ufuzzy";
+import Fuse from "fuse.js";
 import { CompactDictionary, Migemo } from "jsmigemo";
 import { search as kanaSearch } from "kanasearch";
 import { matchSorter } from "match-sorter";
+import MiniSearch from "minisearch";
 import * as wanakana from "wanakana";
 import { createSearch } from "../dist/index.js";
 
@@ -24,12 +28,59 @@ const where = (list, test) => {
   return out;
 };
 
+/** Every string one person can be found by, for the tools that are given strings. */
+function strings(list, both) {
+  return list.map((x, i) => {
+    const kana = orders(x.reading, both);
+    return { i, keys: [x.text, ...kana, ...kana.map((s) => wanakana.toRomaji(s))] };
+  });
+}
+
+const fuse = (options) => (list, both) => {
+  const index = new Fuse(strings(list, both), { keys: ["keys"], ...options });
+  return (q) => index.search(q).map((hit) => hit.item.i);
+};
+const fuzzy = (options, ...search) => (list, both) => {
+  const owner = [];
+  const haystack = strings(list, both).flatMap(({ i, keys }) => {
+    owner.push(...keys.map(() => i));
+    return keys;
+  });
+  const u = new uFuzzy(options);
+  return (q) => {
+    const [idxs, info, order] = u.search(haystack, q, ...search);
+    const found = order ? order.map((o) => info.idx[o]) : (idxs ?? []);
+    return [...new Set(found.map((at) => owner[at]))];
+  };
+};
+const mini = (searchOptions) => (list, both) => {
+  const index = new MiniSearch({ fields: ["keys"], idField: "i", searchOptions });
+  index.addAll(strings(list, both).map(({ i, keys }) => ({ i, keys: keys.join(" ") })));
+  return (q) => index.search(q).map((hit) => hit.id);
+};
+/** uFuzzy's settings for letters outside a to z, from its documentation, with one mistake allowed in each word. */
+const UNICODE = {
+  unicode: true,
+  interSplit: "[^\\p{L}\\d']+",
+  intraSplit: "\\p{Ll}\\p{Lu}",
+  intraBound: "\\p{L}\\d|\\d\\p{L}|\\p{Ll}\\p{Lu}",
+  intraChars: "[\\p{L}\\d']",
+  intraContr: "'\\p{L}{1,2}\\b",
+  intraMode: 1,
+};
+
 export function tools({ both = true } = {}) {
   return {
     dokokana: (list) => {
       const search = createSearch(list);
       return (q) => search(q).map((found) => found.index);
     },
+    fuse: (list) => fuse({})(list, both),
+    "fuse-set": (list) => fuse({ useTokenSearch: true, ignoreDiacritics: true, threshold: 0.3 })(list, both),
+    ufuzzy: (list) => fuzzy({})(list, both),
+    "ufuzzy-set": (list) => fuzzy(UNICODE, 1)(list, both),
+    minisearch: (list) => mini({})(list, both),
+    "minisearch-set": (list) => mini({ prefix: true, fuzzy: 0.2 })(list, both),
     includes: (list) => {
       const keys = list.map((x) => [x.text, ...orders(x.reading, both)].map((s) => s.toLowerCase()));
       return (q) => {
@@ -52,10 +103,7 @@ export function tools({ both = true } = {}) {
       };
     },
     "match-sorter": (list) => {
-      const items = list.map((x, i) => {
-        const kana = orders(x.reading, both);
-        return { i, keys: [x.text, ...kana, ...kana.map((s) => wanakana.toRomaji(s))] };
-      });
+      const items = strings(list, both);
       return (q) => matchSorter(items, q, { keys: [(x) => x.keys], baseSort: (a, b) => a.index - b.index }).map((x) => x.i);
     },
     jsmigemo: (list) => {

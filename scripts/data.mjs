@@ -7,11 +7,27 @@ const quality = read("quality");
 const speed = read("speed");
 const size = read("size");
 
-const TOOLS = ["dokokana", "includes", "wanakana", "match-sorter", "jsmigemo", "kanasearch"];
-const NAMES = ["Dokokana", "plain includes", "WanaKana + filter", "match-sorter", "jsmigemo", "kanasearch"];
-const NAMES_JA = ["Dokokana", "単純なincludes", "WanaKana＋絞り込み", "match-sorter", "jsmigemo", "kanasearch"];
+// [id in the figures, name in English, name in Japanese]
+const ALL = [
+  ["dokokana", "Dokokana"],
+  ["fuse", "Fuse.js"],
+  ["fuse-set", "Fuse.js, set up", "Fuse.js（推奨設定）"],
+  ["ufuzzy", "uFuzzy"],
+  ["ufuzzy-set", "uFuzzy, set up", "uFuzzy（推奨設定）"],
+  ["minisearch", "MiniSearch"],
+  ["minisearch-set", "MiniSearch, set up", "MiniSearch（推奨設定）"],
+  ["includes", "plain includes", "単純なincludes"],
+  ["wanakana", "WanaKana + filter", "WanaKana＋絞り込み"],
+  ["match-sorter", "match-sorter"],
+  ["jsmigemo", "jsmigemo"],
+  ["kanasearch", "kanasearch"],
+];
+const TOOLS = ALL.map(([id]) => id);
+const NAMES = ALL.map(([, en]) => en);
+const NAMES_JA = ALL.map(([, en, ja = en]) => ja);
 const TOOL_HEADS = NAMES.map((en, i) => ({ en, ja: NAMES_JA[i] }));
 const word = (en, ja) => ({ en, ja });
+const milliseconds = (n) => (n < 0.005 ? "<0.01" : n.toFixed(n < 1 ? 2 : 1));
 const percent = (n) => ({ value: n, words: word(`${Math.round(n)}`, `${Math.round(n)}`) });
 const number = (n, unit) => ({ value: n, words: word(`${n}${unit}`, `${n}${unit}`) });
 const none = { value: null, words: word("not run", "未測定") };
@@ -29,7 +45,7 @@ const reading = (key, en, ja) => {
   return row(en, ja, [number(r.names, ""), percent(r.found), percent(r.sure), percent(r.sureFound)]);
 };
 
-export const tables = [
+const compared = [
   {
     id: "five",
     note: word(
@@ -40,7 +56,8 @@ export const tables = [
     rows: [
       ...find("five"),
       row("The other order, when the list is given one order", "逆の順（一覧に片方の順だけを渡した場合）", TOOLS.map((t) => percent(quality.oneOrder[t].five))),
-      row("Still listed at each key while typing", "入力中ずっと結果に残る", TOOLS.map((t) => percent(quality.kept[t]))),
+      row("Still listed at each key, English spelling typed", "英語表記を入力する間ずっと結果に残る", TOOLS.map((t) => percent(quality.kept[t]))),
+      row("Still listed at each key, kana typed", "かなを入力する間ずっと結果に残る", TOOLS.map((t) => percent(quality.keptKana[t]))),
     ],
   },
   {
@@ -98,7 +115,8 @@ export const tables = [
     id: "size",
     note: word("Added to a page, minified and gzipped.", "ページに追加されるサイズ（ミニファイしてgzip圧縮後）。"),
     heads: heads(tool, [word("Code", "コード"), word("Dictionary", "辞書")]),
-    rows: TOOLS.filter((t) => t !== "includes").map((t) =>
+    // A tool set up another way is the same code.
+    rows: TOOLS.filter((t) => t !== "includes" && !t.endsWith("-set")).map((t) =>
       row(NAMES[TOOLS.indexOf(t)], NAMES_JA[TOOLS.indexOf(t)], [kb(size.page[t]), t === "jsmigemo" ? kb(size.page["jsmigemo dictionary"]) : number(0, "")]),
     ),
   },
@@ -113,13 +131,82 @@ export const tables = [
         ["1000", "10000", "100000"].map((n) => {
           const s = speed[n][t];
           if (!s) return none;
-          const words = `${s.median.toFixed(s.median < 1 ? 2 : 1)} / ${s.p95.toFixed(s.p95 < 1 ? 2 : 1)}`;
+          const words = `${milliseconds(s.median)} / ${milliseconds(s.p95)}`;
           return { value: s.median, words: word(words, words) };
         }),
       ),
     ),
   },
 ];
+
+const SIZES = ["1000", "10000", "100000"];
+const SIZE_WORDS = [word("1,000 names", "1,000件"), word("10,000 names", "1万件"), word("100,000 names", "10万件")];
+const WHERE = {
+  five: word("first five, %", "上位5件（％）"),
+  first: word("first place, %", "1番目（％）"),
+  built: word("automatic readings, first five, %", "自動の読み方、上位5件（％）"),
+  nonsense: word("nonsense shown, %", "でたらめな入力で表示（％）"),
+};
+
+/** One line for every figure where another tool does better than Dokokana, worked out from the figures. */
+function lost() {
+  const lines = [];
+  // `values` follow TOOLS; a tool that was not run is null. Figures are compared as they are printed.
+  const judge = (en, ja, values, lower = false) => {
+    const run = values.slice(1).filter((v) => v !== null);
+    const best = lower ? Math.min(...run) : Math.max(...run);
+    if (lower ? best >= values[0] : best <= values[0]) return;
+    const who = TOOLS.map((_, i) => i).filter((i) => i && values[i] === best);
+    lines.push(
+      row(en, ja, [
+        number(values[0], ""),
+        number(best, ""),
+        { value: who.length, words: word(who.map((i) => NAMES[i]).join(", "), who.map((i) => NAMES_JA[i]).join("、")) },
+      ]),
+    );
+  };
+  for (const table of compared.filter((t) => t.id in WHERE))
+    for (const { cells } of table.rows) {
+      const [label, ...rest] = cells;
+      judge(
+        `${label.words.en}: ${WHERE[table.id].en}`,
+        `${label.words.ja}：${WHERE[table.id].ja}`,
+        rest.map((c) => Number(c.words.en)),
+        table.id === "nonsense",
+      );
+    }
+  // Plain includes adds nothing to a page, and a tool set up another way is the same code.
+  const added = TOOLS.map((t) => (t === "includes" ? 0 : Math.round(size.page[t.replace(/-set$/, "")] / 100) / 10));
+  judge("Added to a page, kB", "ページに追加されるサイズ（kB）", added, true);
+  // Speed names every tool that is faster, not only the fastest.
+  for (const [at, place] of ["median", "p95"].entries())
+    for (const [i, n] of SIZES.entries()) {
+      const own = speed[n].dokokana[place];
+      const faster = TOOLS.map((t, k) => [k, speed[n][t]?.[place]]).filter(([, v]) => v !== undefined && Number(v.toFixed(2)) < Number(own.toFixed(2)));
+      if (!faster.length) continue;
+      faster.sort((a, b) => a[1] - b[1]);
+      const how = [word("the middle key", "中央値"), word("the 95th of 100 keys", "100回中95番目")][at];
+      const all = (names, between) => faster.map(([k, v]) => `${names[k]} ${milliseconds(v)}`).join(between);
+      lines.push(
+        row(`Milliseconds, ${how.en}, ${SIZE_WORDS[i].en}`, `時間（ミリ秒）、${how.ja}、${SIZE_WORDS[i].ja}`, [
+          number(milliseconds(own), ""),
+          number(milliseconds(faster[0][1]), ""),
+          { value: faster.length, words: word(all(NAMES, ", "), all(NAMES_JA, "、")) },
+        ]),
+      );
+    }
+  return {
+    id: "lost",
+    note: word(
+      "Every figure here where another tool does better than Dokokana.",
+      "このページの数値のうち、ほかのツールがDokokanaより良いものすべて。",
+    ),
+    heads: heads(word("What", "項目"), [word("Dokokana", "Dokokana"), word("Best other", "ほかで最も良い値"), word("Tool", "ツール")]),
+    rows: lines,
+  };
+}
+
+export const tables = [lost(), ...compared];
 
 export const inLanguage = (table, language) => ({
   note: table.note[language],
@@ -135,6 +222,7 @@ export const facts = {
   "auto.athletes.dictionary": `${Math.round(readings["dictionary-athletes"].found)}%`,
   "auto.sure": `${Math.round(Math.min(readings["nanori-people"].sureFound, readings["nanori-athletes"].sureFound))}%`,
   "size.matcher": `${(size.page.dokokana / 1000).toFixed(1)} kB`,
+  "typo.ms": `${Math.round(speed["100000"].dokokana.p95)}`,
   "typo.five": `${Math.round(quality.given.dokokana.typo.five)}`,
   "prepare.100000": `${(speed["100000"].dokokana.setup / 1000).toFixed(1)}`,
 };

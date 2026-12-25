@@ -2,16 +2,21 @@
 // library is built, and read the difference before committing it.
 import { writeFileSync } from "node:fs";
 import { createSearch, fold } from "../dist/index.js";
-import { queryForms } from "../dist/fold.js";
-import { KANA, SPELLINGS, UNFINISHED, VARIANTS } from "../dist/rules.js";
+import { queryForms, typed } from "../dist/fold.js";
+import { HEPBURN, KANA, PENDING, SPELLINGS, UNFINISHED, VARIANTS } from "../dist/rules.js";
 
 const forms = [
   "tanaka", "TANAKA", "Ｔａｎａｋａ", "たなか", "タナカ", "ﾀﾅｶ", "田中", "髙橋 﨑", "Tōkyō", "toukyou", "tohkyoh",
   "とうきょう", "satō", "satou", "satoh", "shimizu", "simizu", "しみず", "tsutsumi", "tutumi", "chiba", "tiba",
   "fujita", "huzita", "jun'ichi", "じゅんいち", "junnichi", "homma", "honma", "ほんま", "hattori", "はっとり", "matchan",
-  "まっちゃん", "ohashi", "oohashi", "おおはし", "yuuki", "yuki", "ゆうき", "ryouta", "ryota", "りょうた", "shin'ya", "ジェーン",
+  "まっちゃん", "ohashi", "oohashi", "おおはし", "yuuki", "yuki", "ゆうき", "ryouta", "ryota", "りょうた", "shin'ya", "ジェーン", "𠮷田", "栁田 惠", "Tanaka, Masami",
+  "ジョン・スミス", "ｶﾞﾝﾀﾞ", "Allen", "a|b",
 ];
-const queries = ["tana", "tanak", "sh", "ch", "ts", "j", "f", "hom", "たなk", "さとうy", "matc", ""];
+const queries = [
+  "tana", "tanak", "sh", "ch", "ts", "j", "f", "hom", "たなk", "さとうy", "matc", "", "くりはらし", "よしだじ", "ふじたり", "ナカノキ",
+  "まっち", "し", "shi", "|",
+];
+const typedForms = ["しみず", "じゅんいち", "ちあき", "ふみこ", "ジョン", "shimizu", "Tōkyō", "kanna", "かんな"];
 
 const names = [
   { text: "田中 雅美", reading: "たなか まさみ" },
@@ -23,11 +28,23 @@ const names = [
   { text: "大野 智", reading: "おおの さとし" },
   { text: "John Smith" },
   { text: "山田 太郎", latin: "Taro Yamada" },
+  { text: " 吉野 花子 ", reading: " よしの はなこ " },
+  { text: "𠮷田 沙保里", reading: "よしだ さおり" },
+  { text: "Jane Doe", latin: "Doe, Jane" },
+  { text: "ジョン・スミス" },
+  { text: "栗原 修二", reading: "くりはら しゅうじ" },
+  { text: "栗原 史朗", reading: "くりはら しろう" },
+  { text: "かんな" },
+  { text: "かな" },
+  { text: "伊藤 文子", reading: "いとう ふみこ" },
+  { text: "楠原 千秋", reading: "くすはら ちあき" },
+  { text: "九里 亜蓮", reading: "くり あれん" },
 ];
 const asked = [
   "tanaka", "たなか", "タナカ", "田中", "tanka", "tanak", "masami tanaka", "tanaka masami", "たなかm", "tasuku", "satoh",
   "高橋", "takahasi", "simizu sho", "shimizu shou", "honma junnichi", "homma", "ono", "oono", "smith john", "yamada tarou",
-  "yamdaa", "takahahsi naoko", "nozo", "az", "zzzzzz", "ばばば", "",
+  "yamdaa", "takahahsi naoko", "tnakama", "tanakmas", "はなこよしの", "hanako yoshino", "吉田", "jane doe", "doe, jane",
+  "すみすじょん", "くりはらし", "かな", "kanna", "kuri allen", "ito umiko", "kusuhara chziaki", "|", "nozo", "az", "zzzzzz", "ばばば", "",
 ];
 const search = createSearch(names);
 
@@ -36,9 +53,10 @@ writeFileSync(
   `${JSON.stringify(
     {
       version: 1,
-      rules: { kana: KANA, variants: VARIANTS, spellings: SPELLINGS, unfinished: UNFINISHED },
+      rules: { kana: KANA, variants: VARIANTS, spellings: SPELLINGS, unfinished: UNFINISHED, pending: PENDING, hepburn: HEPBURN },
       fold: forms.map((input) => ({ input, form: fold(input) })),
       queryForms: queries.map((input) => ({ input, forms: queryForms(input) })),
+      typed: typedForms.map((input) => ({ input, form: typed(input) })),
       list: names,
       search: asked.map((query) => ({ query, found: search(query).map((f) => [f.index, f.match]) })),
     },

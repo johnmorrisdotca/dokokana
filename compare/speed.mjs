@@ -26,7 +26,8 @@ for (const size of [1000, 10_000, 100_000]) {
     let start = performance.now();
     const find = make(list);
     const setup = performance.now() - start;
-    for (const q of states.slice(0, 30)) find(q);
+    const warm = performance.now() + 2000;
+    for (const q of states.slice(0, 30)) if (performance.now() < warm) find(q);
     const times = [];
     const end = performance.now() + 4000;
     for (const q of states) {

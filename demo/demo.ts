@@ -35,7 +35,7 @@ const tables = (await (await fetch("tables.json")).json()) as Record<"en" | "ja"
 const people = data.people;
 const input = $("q") as HTMLInputElement;
 let source: "reading" | "auto" = "reading";
-let chosenTable = "five";
+let chosenTable = "lost";
 let chosen = "";
 
 const lists = {
@@ -129,7 +129,7 @@ function drawBox(): void {
 
 // ---- Compare ----
 
-const NAMES: Record<string, Key> = { five: "five", first: "first", nonsense: "nonsense", built: "built", readings: "readingsTable", size: "size", speed: "speed" };
+const NAMES: Record<string, Key> = { lost: "lost", five: "five", first: "first", nonsense: "nonsense", built: "built", readings: "readingsTable", size: "size", speed: "speed" };
 function drawTable(): void {
   const all = tables[language()];
   $("tables").replaceChildren(
@@ -155,7 +155,7 @@ function drawTable(): void {
     const line = body.insertRow();
     cells.forEach((cell, i) => {
       const node = make(i === 0 ? "th" : "td", cell.words);
-      if (i) node.className = "number";
+      if (i && !Number.isNaN(Number.parseFloat(cell.words))) node.className = "number";
       line.append(node);
     });
   }
