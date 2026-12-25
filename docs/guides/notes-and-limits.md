@@ -14,8 +14,8 @@ description: "What it does not do."
 - Old and variant kanji are read from a list of the common ones. A form that is not in it is found only as written.
 - Kanji and kana mixed in one query (田中まさみ) is not found.
 - `ranges` mark only what stands in `text` as typed, not what was found by sound.
-- A very long list takes time to prepare in the page: about <!--f:prepare.100000-->1.9<!--/f--> seconds for 100,000 names on a desktop.
+- A very long list takes time to prepare in the page: about <!--f:prepare.100000-->2.5<!--/f--> seconds for 100,000 names on a desktop.
 - Family names that many share: with a typing mistake in the family name alone, the person wanted is often not the first.
 - Ring names, one-word names and foreign names in katakana have not been measured.
-- Speed: a search with a typing mistake reads the whole list again and is the slowest, about <!--f:typo.ms-->100<!--/f--> ms at the 95th of 100 keys for 100,000 names on a desktop. Plain `includes` and some other tools are faster; see [Comparison](comparison.md).
+- Speed: a search with a typing mistake reads the whole list again and is the slowest, about <!--f:typo.ms-->27<!--/f--> ms at the 95th of 100 keys for 100,000 names on a desktop. Plain `includes` and some other tools are faster; see [Comparison](comparison.md).
 - In React, the list is prepared on the main thread at the first render.

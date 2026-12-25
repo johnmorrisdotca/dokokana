@@ -6,8 +6,8 @@ description: "Measured against other tools, with where they do better."
 ---
 
 Measured with `compare/`, on 25 December 2026, with Fuse.js 7.5.0, uFuzzy 1.0.19, MiniSearch 7.3.0, match-sorter 8.4.3,
-WanaKana 5.3.1, jsmigemo 0.5.2 and kanasearch 1.0.1. The list of athletes is public data from Wikidata, and is not the
-list the spelling rules were written on. Every tool is given the same names, with readings in kana and in Latin letters
+WanaKana 5.3.1, jsmigemo 0.5.2 and kanasearch 1.0.1. The 1,000 names are public people from Wikidata known for something other than sport, and
+nothing was worked on them. Every tool is given the same names, with readings in kana and in Latin letters
 and both name orders.
 
 - **Fuse.js, uFuzzy, MiniSearch**: the settings each starts with.
@@ -32,29 +32,23 @@ Every figure here where another tool does better than Dokokana.
 
 | What | Dokokana | Best other | Tool |
 | --- | ---: | ---: | --- |
-| Published English spelling (tanaka masami): first five, % | 98 | 100 | Fuse.js, set up, MiniSearch, set up |
-| The other order (masami tanaka): first five, % | 98 | 100 | Fuse.js, set up, MiniSearch, set up |
-| Half-typed during Japanese input (たなかm): first five, % | 99 | 100 | jsmigemo |
-| One typing mistake, full name: first five, % | 97 | 98 | Fuse.js |
-| The other order, when the list is given one order: first five, % | 98 | 100 | Fuse.js, set up, MiniSearch, set up |
-| Still listed at each key, English spelling typed: first five, % | 99 | 100 | Fuse.js, Fuse.js, set up |
-| Kanji, the first two characters (田中): first place, % | 98 | 100 | Fuse.js, Fuse.js, set up, uFuzzy, set up, MiniSearch, set up, plain includes, WanaKana + filter, match-sorter, jsmigemo, kanasearch |
-| The other order (masami tanaka): first place, % | 97 | 98 | Fuse.js, set up, MiniSearch, set up |
-| Half-typed during Japanese input (たなかm): first place, % | 88 | 89 | jsmigemo |
-| random kana: nonsense shown, % | 1 | 0 | Fuse.js, set up, uFuzzy, uFuzzy, set up, MiniSearch, MiniSearch, set up, plain includes, WanaKana + filter, match-sorter, jsmigemo, kanasearch |
-| Athletes: Hiragana (たなかまさみ): automatic readings, first five, % | 83 | 92 | Fuse.js |
-| Athletes: Published English spelling (tanaka masami): automatic readings, first five, % | 82 | 93 | MiniSearch, set up |
-| Athletes: One typing mistake, full name: automatic readings, first five, % | 80 | 88 | Fuse.js, MiniSearch, set up |
-| JMnedict people: Hiragana (たなかまさみ): automatic readings, first five, % | 74 | 87 | Fuse.js |
-| JMnedict people: Published English spelling (tanaka masami): automatic readings, first five, % | 74 | 90 | MiniSearch, set up |
-| JMnedict people: One typing mistake, full name: automatic readings, first five, % | 70 | 86 | MiniSearch, set up |
-| Added to a page, kB | 4.8 | 0 | plain includes |
-| Milliseconds, the middle key, 1,000 names | 0.07 | <0.01 | MiniSearch <0.01, plain includes 0.05 |
-| Milliseconds, the middle key, 10,000 names | 0.63 | <0.01 | MiniSearch <0.01, MiniSearch, set up 0.35, plain includes 0.55 |
-| Milliseconds, the middle key, 100,000 names | 5.7 | <0.01 | MiniSearch <0.01, MiniSearch, set up 2.3, plain includes 5.4 |
-| Milliseconds, the 95th of 100 keys, 1,000 names | 1.2 | 0.01 | MiniSearch 0.01, plain includes 0.07, WanaKana + filter 0.22, uFuzzy 0.37, MiniSearch, set up 0.40 |
-| Milliseconds, the 95th of 100 keys, 10,000 names | 11.7 | 0.04 | MiniSearch 0.04, plain includes 0.73, WanaKana + filter 2.1, uFuzzy 2.3, MiniSearch, set up 4.0 |
-| Milliseconds, the 95th of 100 keys, 100,000 names | 100.0 | 0.45 | MiniSearch 0.45, plain includes 7.1, WanaKana + filter 17.3, uFuzzy 20.4, uFuzzy, set up 36.0, jsmigemo 36.7, MiniSearch, set up 52.4 |
+| Still listed at each key, English spelling typed: first five, % | 99 | 100 | Fuse.js |
+| Kanji, the first two characters (田中): first place, % | 99 | 100 | Fuse.js, Fuse.js, set up, uFuzzy, set up, MiniSearch, set up, plain includes, WanaKana + filter, match-sorter, jsmigemo, kanasearch |
+| Half-typed: family name and 2 letters (tanaka ma): first place, % | 95 | 96 | MiniSearch, set up |
+| Half-typed during Japanese input (たなかm): first place, % | 89 | 90 | jsmigemo |
+| random syllables: nonsense shown, % | 0.7 | 0 | uFuzzy, MiniSearch, plain includes, WanaKana + filter, jsmigemo, kanasearch |
+| random kana: nonsense shown, % | 0.5 | 0 | uFuzzy, MiniSearch, MiniSearch, set up, plain includes, WanaKana + filter, match-sorter, jsmigemo, kanasearch |
+| Hiragana (たなかまさみ): automatic readings, first five, % | 91 | 93 | Fuse.js |
+| One typing mistake, full name: automatic readings, first five, % | 86 | 87 | Fuse.js |
+| JMnedict people: Hiragana (たなかまさみ): automatic readings, first five, % | 86 | 90 | Fuse.js |
+| JMnedict people: One typing mistake, full name: automatic readings, first five, % | 82 | 87 | Fuse.js, set up |
+| Added to a page, kB | 4.7 | 0 | plain includes |
+| Milliseconds, the middle key, 1,000 names | 0.05 | <0.01 | MiniSearch <0.01 |
+| Milliseconds, the middle key, 10,000 names | 0.39 | <0.01 | MiniSearch <0.01, MiniSearch, set up 0.34 |
+| Milliseconds, the middle key, 100,000 names | 4.0 | <0.01 | MiniSearch <0.01, MiniSearch, set up 2.5 |
+| Milliseconds, the 95th of 100 keys, 1,000 names | 0.30 | 0.01 | MiniSearch 0.01, plain includes 0.07, WanaKana + filter 0.21 |
+| Milliseconds, the 95th of 100 keys, 10,000 names | 2.6 | 0.03 | MiniSearch 0.03, plain includes 0.65, WanaKana + filter 1.7, uFuzzy 2.2 |
+| Milliseconds, the 95th of 100 keys, 100,000 names | 27.0 | 0.39 | MiniSearch 0.39, plain includes 7.0, WanaKana + filter 17.2, uFuzzy 19.8 |
 
 <!-- /bench:lost -->
 
@@ -65,26 +59,26 @@ Every figure here where another tool does better than Dokokana.
 
 <!-- bench:five -->
 
-Right person in the first five, %. 1,000 athletes, 250 searched for. Every tool has the same names and readings, with both name orders.
+Right person in the first five, %. 1,000 people known for something other than sport, 1000 searched for. Every tool has the same names and readings, with both name orders.
 
 | Way of typing | Dokokana | Fuse.js | Fuse.js, set up | uFuzzy | uFuzzy, set up | MiniSearch | MiniSearch, set up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Kanji, full name (田中雅美) | 100 | 100 | 100 | 0 | 100 | 100 | 100 |
-| Kanji, the first two characters (田中) | 100 | 100 | 100 | 0 | 100 | 0 | 100 |
+| Kanji, the first two characters (田中) | 100 | 100 | 100 | 0 | 100 | 1 | 100 |
 | Hiragana (たなかまさみ) | 100 | 100 | 100 | 0 | 100 | 100 | 100 |
 | Katakana (タナカマサミ) | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Published English spelling (tanaka masami) | 98 | 99 | 100 | 81 | 96 | 96 | 100 |
-| The other order (masami tanaka) | 98 | 99 | 100 | 81 | 96 | 96 | 100 |
+| Published English spelling (tanaka masami) | 100 | 100 | 100 | 79 | 99 | 95 | 100 |
+| The other order (masami tanaka) | 100 | 99 | 100 | 79 | 99 | 95 | 100 |
 | Hepburn with ou and uu | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
-| Kunrei (si, tu, hu) | 100 | 100 | 99 | 42 | 78 | 84 | 98 |
-| Mixed habits (si/shi, oh/ou/o, nn) | 100 | 99 | 100 | 56 | 78 | 89 | 98 |
-| Half-typed: family name and 2 letters (tanaka ma) | 98 | 98 | 96 | 94 | 90 | 83 | 98 |
-| Half-typed during Japanese input (たなかm) | 99 | 94 | 86 | 2 | 44 | 0 | 93 |
-| One typing mistake, full name | 97 | 98 | 96 | 10 | 84 | 73 | 97 |
-| One typing mistake, family name only (many share it) | 79 | 72 | 65 | 0 | 78 | 0 | 67 |
-| The other order, when the list is given one order | 98 | 46 | 100 | 0 | 96 | 96 | 100 |
-| Still listed at each key, English spelling typed | 99 | 100 | 100 | 95 | 98 | 56 | 99 |
-| Still listed at each key, kana typed | 100 | 100 | 100 | 0 | 100 | 35 | 100 |
+| Kunrei (si, tu, hu) | 100 | 100 | 99 | 40 | 74 | 88 | 99 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 100 | 99 | 100 | 58 | 81 | 91 | 99 |
+| Half-typed: family name and 2 letters (tanaka ma) | 100 | 99 | 98 | 96 | 95 | 81 | 99 |
+| Half-typed during Japanese input (たなかm) | 100 | 94 | 86 | 2 | 46 | 0 | 95 |
+| One typing mistake, full name | 100 | 99 | 96 | 9 | 83 | 70 | 98 |
+| One typing mistake, family name only (many share it) | 82 | 80 | 71 | 1 | 80 | 0 | 70 |
+| The other order, when the list is given one order | 100 | 54 | 100 | 4 | 99 | 95 | 100 |
+| Still listed at each key, English spelling typed | 99 | 100 | 99 | 89 | 96 | 50 | 98 |
+| Still listed at each key, kana typed | 100 | 100 | 100 | 0 | 100 | 34 | 100 |
 
 | Way of typing | Dokokana | plain includes | WanaKana + filter | match-sorter | jsmigemo | kanasearch |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -92,17 +86,17 @@ Right person in the first five, %. 1,000 athletes, 250 searched for. Every tool 
 | Kanji, the first two characters (田中) | 100 | 100 | 100 | 100 | 100 | 100 |
 | Hiragana (たなかまさみ) | 100 | 100 | 100 | 100 | 100 | 100 |
 | Katakana (タナカマサミ) | 100 | 0 | 100 | 0 | 0 | 0 |
-| Published English spelling (tanaka masami) | 98 | 0 | 76 | 96 | 78 | 0 |
-| The other order (masami tanaka) | 98 | 0 | 74 | 96 | 72 | 0 |
-| Hepburn with ou and uu | 100 | 0 | 100 | 100 | 97 | 0 |
-| Kunrei (si, tu, hu) | 100 | 0 | 96 | 74 | 96 | 0 |
-| Mixed habits (si/shi, oh/ou/o, nn) | 100 | 0 | 71 | 74 | 70 | 0 |
-| Half-typed: family name and 2 letters (tanaka ma) | 98 | 0 | 88 | 96 | 91 | 0 |
-| Half-typed during Japanese input (たなかm) | 99 | 0 | 88 | 0 | 100 | 0 |
-| One typing mistake, full name | 97 | 0 | 4 | 22 | 6 | 0 |
-| One typing mistake, family name only (many share it) | 79 | 0 | 1 | 22 | 1 | 0 |
-| The other order, when the list is given one order | 98 | 0 | 0 | 0 | 0 | 0 |
-| Still listed at each key, English spelling typed | 99 | 0 | 94 | 98 | 94 | 13 |
+| Published English spelling (tanaka masami) | 100 | 0 | 72 | 98 | 76 | 0 |
+| The other order (masami tanaka) | 100 | 0 | 69 | 98 | 68 | 0 |
+| Hepburn with ou and uu | 100 | 0 | 100 | 100 | 99 | 0 |
+| Kunrei (si, tu, hu) | 100 | 0 | 98 | 70 | 98 | 0 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 100 | 0 | 71 | 74 | 71 | 0 |
+| Half-typed: family name and 2 letters (tanaka ma) | 100 | 0 | 87 | 98 | 91 | 0 |
+| Half-typed during Japanese input (たなかm) | 100 | 0 | 89 | 0 | 100 | 0 |
+| One typing mistake, full name | 100 | 0 | 2 | 23 | 4 | 0 |
+| One typing mistake, family name only (many share it) | 82 | 0 | 2 | 23 | 2 | 0 |
+| The other order, when the list is given one order | 100 | 0 | 3 | 4 | 3 | 0 |
+| Still listed at each key, English spelling typed | 99 | 0 | 87 | 98 | 88 | 12 |
 | Still listed at each key, kana typed | 100 | 100 | 100 | 100 | 100 | 100 |
 
 <!-- /bench:five -->
@@ -114,34 +108,34 @@ The same, with the right person first, %.
 | Way of typing | Dokokana | Fuse.js | Fuse.js, set up | uFuzzy | uFuzzy, set up | MiniSearch | MiniSearch, set up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Kanji, full name (田中雅美) | 100 | 100 | 100 | 0 | 100 | 100 | 100 |
-| Kanji, the first two characters (田中) | 98 | 100 | 100 | 0 | 100 | 0 | 100 |
+| Kanji, the first two characters (田中) | 99 | 100 | 100 | 0 | 100 | 1 | 100 |
 | Hiragana (たなかまさみ) | 100 | 100 | 100 | 0 | 100 | 100 | 100 |
 | Katakana (タナカマサミ) | 100 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Published English spelling (tanaka masami) | 98 | 98 | 98 | 81 | 91 | 81 | 98 |
-| The other order (masami tanaka) | 97 | 97 | 98 | 81 | 91 | 83 | 98 |
-| Hepburn with ou and uu | 100 | 100 | 99 | 100 | 94 | 100 | 100 |
-| Kunrei (si, tu, hu) | 100 | 97 | 93 | 41 | 74 | 67 | 92 |
-| Mixed habits (si/shi, oh/ou/o, nn) | 100 | 97 | 96 | 55 | 74 | 73 | 92 |
-| Half-typed: family name and 2 letters (tanaka ma) | 93 | 91 | 82 | 90 | 62 | 54 | 93 |
-| Half-typed during Japanese input (たなかm) | 88 | 58 | 53 | 1 | 30 | 0 | 58 |
-| One typing mistake, full name | 97 | 96 | 89 | 10 | 82 | 48 | 88 |
-| One typing mistake, family name only (many share it) | 47 | 39 | 34 | 0 | 42 | 0 | 39 |
+| Published English spelling (tanaka masami) | 99 | 99 | 98 | 79 | 95 | 86 | 98 |
+| The other order (masami tanaka) | 99 | 99 | 98 | 79 | 95 | 87 | 98 |
+| Hepburn with ou and uu | 100 | 100 | 100 | 100 | 95 | 100 | 100 |
+| Kunrei (si, tu, hu) | 100 | 98 | 94 | 40 | 71 | 72 | 94 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 100 | 98 | 96 | 57 | 78 | 78 | 94 |
+| Half-typed: family name and 2 letters (tanaka ma) | 95 | 95 | 86 | 93 | 70 | 56 | 96 |
+| Half-typed during Japanese input (たなかm) | 89 | 64 | 59 | 1 | 33 | 0 | 64 |
+| One typing mistake, full name | 99 | 96 | 91 | 9 | 81 | 47 | 90 |
+| One typing mistake, family name only (many share it) | 55 | 47 | 42 | 0 | 49 | 0 | 45 |
 
 | Way of typing | Dokokana | plain includes | WanaKana + filter | match-sorter | jsmigemo | kanasearch |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Kanji, full name (田中雅美) | 100 | 100 | 100 | 100 | 100 | 100 |
-| Kanji, the first two characters (田中) | 98 | 100 | 100 | 100 | 100 | 100 |
-| Hiragana (たなかまさみ) | 100 | 99 | 99 | 100 | 99 | 99 |
-| Katakana (タナカマサミ) | 100 | 0 | 99 | 0 | 0 | 0 |
-| Published English spelling (tanaka masami) | 98 | 0 | 75 | 95 | 78 | 0 |
-| The other order (masami tanaka) | 97 | 0 | 74 | 95 | 71 | 0 |
-| Hepburn with ou and uu | 100 | 0 | 99 | 100 | 96 | 0 |
-| Kunrei (si, tu, hu) | 100 | 0 | 95 | 74 | 94 | 0 |
+| Kanji, the first two characters (田中) | 99 | 100 | 100 | 100 | 100 | 100 |
+| Hiragana (たなかまさみ) | 100 | 100 | 100 | 100 | 100 | 100 |
+| Katakana (タナカマサミ) | 100 | 0 | 100 | 0 | 0 | 0 |
+| Published English spelling (tanaka masami) | 99 | 0 | 71 | 98 | 75 | 0 |
+| The other order (masami tanaka) | 99 | 0 | 69 | 98 | 68 | 0 |
+| Hepburn with ou and uu | 100 | 0 | 100 | 100 | 98 | 0 |
+| Kunrei (si, tu, hu) | 100 | 0 | 98 | 69 | 97 | 0 |
 | Mixed habits (si/shi, oh/ou/o, nn) | 100 | 0 | 71 | 74 | 70 | 0 |
-| Half-typed: family name and 2 letters (tanaka ma) | 93 | 0 | 78 | 92 | 76 | 0 |
-| Half-typed during Japanese input (たなかm) | 88 | 0 | 58 | 0 | 89 | 0 |
-| One typing mistake, full name | 97 | 0 | 3 | 21 | 6 | 0 |
-| One typing mistake, family name only (many share it) | 47 | 0 | 0 | 11 | 0 | 0 |
+| Half-typed: family name and 2 letters (tanaka ma) | 95 | 0 | 80 | 95 | 78 | 0 |
+| Half-typed during Japanese input (たなかm) | 89 | 0 | 62 | 0 | 90 | 0 |
+| One typing mistake, full name | 99 | 0 | 2 | 23 | 4 | 0 |
+| One typing mistake, family name only (many share it) | 55 | 0 | 1 | 13 | 1 | 0 |
 
 <!-- /bench:first -->
 
@@ -153,15 +147,15 @@ Nonsense queries that still show something, %. 200 of each kind.
 
 | Kind | Dokokana | Fuse.js | Fuse.js, set up | uFuzzy | uFuzzy, set up | MiniSearch | MiniSearch, set up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| random syllables | 0 | 100 | 5.5 | 0 | 0 | 0 | 0 |
-| random letters | 0 | 46.5 | 0 | 0 | 0 | 0 | 0 |
-| random kana | 1 | 99.5 | 0 | 0 | 0 | 0 | 0 |
+| random syllables | 0.7 | 99.4 | 6.7 | 0 | 0.3 | 0 | 0.5 |
+| random letters | 0 | 39.3 | 0 | 0 | 0 | 0 | 0 |
+| random kana | 0.5 | 99.2 | 0.8 | 0 | 0.5 | 0 | 0 |
 
 | Kind | Dokokana | plain includes | WanaKana + filter | match-sorter | jsmigemo | kanasearch |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| random syllables | 0 | 0 | 0 | 0 | 0 | 0 |
-| random letters | 0 | 0 | 2 | 0 | 0 | 0 |
-| random kana | 1 | 0 | 0 | 0 | 0 | 0 |
+| random syllables | 0.7 | 0 | 0 | 0.1 | 0 | 0 |
+| random letters | 0 | 0 | 4 | 0.1 | 0 | 0 |
+| random kana | 0.5 | 0 | 0 | 0 | 0 | 0 |
 
 <!-- /bench:nonsense -->
 
@@ -169,25 +163,45 @@ Nonsense queries that still show something, %. 200 of each kind.
 
 <!-- bench:built -->
 
-Readings looked up automatically (without JMnedict), right person in the first five, %. The other tools are given the most usual reading of each part.
+Readings looked up automatically (without JMnedict), right person in the first five, %. Every reading here was made by Dokokana's preparing step: the other tools are given its most usual reading of each part, and a site that uses them would have to make readings itself.
 
 | Way of typing | Dokokana | Fuse.js | Fuse.js, set up | uFuzzy | uFuzzy, set up | MiniSearch | MiniSearch, set up |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Athletes: Hiragana (たなかまさみ) | 83 | 92 | 86 | 0 | 82 | 72 | 81 |
-| Athletes: Published English spelling (tanaka masami) | 82 | 91 | 87 | 59 | 74 | 90 | 93 |
-| Athletes: One typing mistake, full name | 80 | 88 | 87 | 8 | 64 | 62 | 88 |
-| JMnedict people: Hiragana (たなかまさみ) | 74 | 87 | 75 | 0 | 67 | 61 | 68 |
-| JMnedict people: Published English spelling (tanaka masami) | 74 | 80 | 86 | 62 | 65 | 86 | 90 |
-| JMnedict people: One typing mistake, full name | 70 | 78 | 84 | 7 | 57 | 63 | 86 |
+| Kanji, full name (田中雅美) | 100 | 100 | 100 | 0 | 100 | 100 | 100 |
+| Kanji, the first two characters (田中) | 100 | 100 | 100 | 0 | 100 | 2 | 100 |
+| Hiragana (たなかまさみ) | 91 | 93 | 84 | 0 | 77 | 70 | 77 |
+| Katakana (タナカマサミ) | 91 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Published English spelling (tanaka masami) | 93 | 89 | 90 | 56 | 74 | 83 | 90 |
+| The other order (masami tanaka) | 91 | 89 | 90 | 56 | 74 | 83 | 90 |
+| Hepburn with ou and uu | 93 | 91 | 90 | 70 | 74 | 90 | 92 |
+| Kunrei (si, tu, hu) | 93 | 89 | 88 | 28 | 55 | 75 | 87 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 93 | 88 | 89 | 40 | 59 | 78 | 88 |
+| Half-typed: family name and 2 letters (tanaka ma) | 90 | 90 | 81 | 75 | 76 | 69 | 87 |
+| Half-typed during Japanese input (たなかm) | 91 | 87 | 78 | 2 | 39 | 0 | 81 |
+| One typing mistake, full name | 86 | 87 | 86 | 7 | 61 | 57 | 85 |
+| One typing mistake, family name only (many share it) | 72 | 72 | 63 | 1 | 70 | 0 | 59 |
+| JMnedict people: Hiragana (たなかまさみ) | 86 | 90 | 75 | 0 | 68 | 62 | 69 |
+| JMnedict people: Published English spelling (tanaka masami) | 88 | 86 | 84 | 62 | 65 | 83 | 88 |
+| JMnedict people: One typing mistake, full name | 82 | 85 | 87 | 9 | 58 | 65 | 83 |
 
 | Way of typing | Dokokana | plain includes | WanaKana + filter | match-sorter | jsmigemo | kanasearch |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Athletes: Hiragana (たなかまさみ) | 83 | 72 | 72 | 74 | 72 | 72 |
-| Athletes: Published English spelling (tanaka masami) | 82 | 0 | 54 | 71 | 66 | 0 |
-| Athletes: One typing mistake, full name | 80 | 0 | 2 | 18 | 4 | 0 |
-| JMnedict people: Hiragana (たなかまさみ) | 74 | 62 | 62 | 63 | 62 | 62 |
-| JMnedict people: Published English spelling (tanaka masami) | 74 | 0 | 61 | 63 | 76 | 0 |
-| JMnedict people: One typing mistake, full name | 70 | 0 | 1 | 14 | 4 | 0 |
+| Kanji, full name (田中雅美) | 100 | 100 | 100 | 100 | 100 | 100 |
+| Kanji, the first two characters (田中) | 100 | 100 | 100 | 100 | 100 | 100 |
+| Hiragana (たなかまさみ) | 91 | 70 | 70 | 71 | 70 | 70 |
+| Katakana (タナカマサミ) | 91 | 0 | 70 | 0 | 0 | 0 |
+| Published English spelling (tanaka masami) | 93 | 0 | 50 | 70 | 61 | 0 |
+| The other order (masami tanaka) | 91 | 0 | 48 | 70 | 49 | 0 |
+| Hepburn with ou and uu | 93 | 0 | 70 | 71 | 79 | 0 |
+| Kunrei (si, tu, hu) | 93 | 0 | 69 | 50 | 78 | 0 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 93 | 0 | 49 | 53 | 57 | 0 |
+| Half-typed: family name and 2 letters (tanaka ma) | 90 | 0 | 67 | 76 | 83 | 0 |
+| Half-typed during Japanese input (たなかm) | 91 | 0 | 77 | 0 | 79 | 0 |
+| One typing mistake, full name | 86 | 0 | 2 | 17 | 3 | 0 |
+| One typing mistake, family name only (many share it) | 72 | 0 | 2 | 21 | 2 | 0 |
+| JMnedict people: Hiragana (たなかまさみ) | 86 | 63 | 63 | 64 | 63 | 63 |
+| JMnedict people: Published English spelling (tanaka masami) | 88 | 0 | 58 | 62 | 74 | 0 |
+| JMnedict people: One typing mistake, full name | 82 | 0 | 2 | 15 | 4 | 0 |
 
 <!-- /bench:built -->
 
@@ -199,7 +213,7 @@ Added to a page, minified and gzipped.
 
 | Tool | Code | Dictionary |
 | --- | ---: | ---: |
-| Dokokana | 4.8 kB | 0 |
+| Dokokana | 4.7 kB | 0 |
 | Fuse.js | 9.6 kB | 0 |
 | uFuzzy | 4.3 kB | 0 |
 | MiniSearch | 6.1 kB | 0 |
@@ -220,17 +234,72 @@ Milliseconds for each key: the middle one, and the 95th of 100.
 
 | Tool | 1,000 names | 10,000 names | 100,000 names |
 | --- | ---: | ---: | ---: |
-| Dokokana | 0.07 / 1.2 | 0.63 / 11.7 | 5.7 / 100.0 |
-| Fuse.js | 13.5 / 41.7 | 124.7 / 290.6 | 595.9 / 664.2 |
-| Fuse.js, set up | 9.2 / 22.7 | 88.3 / 183.3 | 532.7 / 872.5 |
-| uFuzzy | 0.17 / 0.37 | 1.5 / 2.3 | 13.1 / 20.4 |
-| uFuzzy, set up | 0.43 / 12.9 | 2.2 / 16.1 | 18.0 / 36.0 |
-| MiniSearch | <0.01 / 0.01 | <0.01 / 0.04 | <0.01 / 0.45 |
-| MiniSearch, set up | 0.09 / 0.40 | 0.35 / 4.0 | 2.3 / 52.4 |
-| plain includes | 0.05 / 0.07 | 0.55 / 0.73 | 5.4 / 7.1 |
-| WanaKana + filter | 0.15 / 0.22 | 1.5 / 2.1 | 13.2 / 17.3 |
-| match-sorter | 5.3 / 8.3 | 55.1 / 80.4 | 501.0 / 654.2 |
-| jsmigemo | 0.41 / 10.6 | 1.8 / 13.6 | 11.3 / 36.7 |
-| kanasearch | 0.38 / 1.5 | not run | not run |
+| Dokokana | 0.05 / 0.30 | 0.39 / 2.6 | 4.0 / 27.0 |
+| Fuse.js | 13.6 / 39.9 | 123.7 / 279.3 | 559.3 / 639.4 |
+| Fuse.js, set up | 8.8 / 21.7 | 84.2 / 180.1 | 527.6 / 857.8 |
+| uFuzzy | 0.17 / 0.35 | 1.4 / 2.2 | 13.0 / 19.8 |
+| uFuzzy, set up | 0.39 / 12.5 | 1.7 / 6.1 | 17.9 / 40.0 |
+| MiniSearch | <0.01 / 0.01 | <0.01 / 0.03 | <0.01 / 0.39 |
+| MiniSearch, set up | 0.07 / 0.34 | 0.34 / 3.9 | 2.5 / 48.5 |
+| plain includes | 0.05 / 0.07 | 0.50 / 0.65 | 5.3 / 7.0 |
+| WanaKana + filter | 0.14 / 0.21 | 1.2 / 1.7 | 12.4 / 17.2 |
+| match-sorter | 4.5 / 7.0 | 53.7 / 76.4 | 475.5 / 627.4 |
+| jsmigemo | 0.38 / 10.1 | 1.9 / 12.9 | 11.0 / 37.8 |
+| kanasearch | 0.36 / 1.4 | not run | not run |
 
 <!-- /bench:speed -->
+
+## With a tool you already use
+
+What the preparing step is worth to a site that keeps its own search. The package does not export that step: the strings
+come from `compare/prepared.mjs`.
+
+<!-- bench:prepared-given -->
+
+A site with kana readings: the tool alone is given the written name and the reading, and then every string Dokokana prepares from them. First five, %; nonsense is the share that showed anything.
+
+| Way of typing | Fuse.js alone | Fuse.js, prepared names | MiniSearch alone | MiniSearch, prepared names |
+| --- | ---: | ---: | ---: | ---: |
+| Kanji, full name (田中雅美) | 100 | 100 | 100 | 100 |
+| Kanji, the first two characters (田中) | 100 | 100 | 100 | 100 |
+| Hiragana (たなかまさみ) | 100 | 100 | 0 | 100 |
+| Katakana (タナカマサミ) | 0 | 100 | 0 | 100 |
+| Published English spelling (tanaka masami) | 0 | 100 | 0 | 100 |
+| The other order (masami tanaka) | 0 | 100 | 0 | 100 |
+| Hepburn with ou and uu | 0 | 100 | 0 | 100 |
+| Kunrei (si, tu, hu) | 0 | 97 | 0 | 99 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 0 | 99 | 0 | 100 |
+| Half-typed: family name and 2 letters (tanaka ma) | 0 | 97 | 0 | 100 |
+| Half-typed during Japanese input (たなかm) | 86 | 86 | 95 | 95 |
+| One typing mistake, full name | 0 | 96 | 0 | 99 |
+| One typing mistake, family name only (many share it) | 0 | 69 | 0 | 77 |
+| Nonsense shown: random syllables | 0 | 7 | 0 | 0.5 |
+| Nonsense shown: random letters | 0 | 0 | 0 | 0 |
+| Nonsense shown: random kana | 0.1 | 0.8 | 0 | 0 |
+
+<!-- /bench:prepared-given -->
+
+<!-- bench:prepared-built -->
+
+A site with written names only: the tool alone is given the name, and then every string Dokokana prepares, readings included. First five, %; nonsense is the share that showed anything.
+
+| Way of typing | Fuse.js alone | Fuse.js, prepared names | MiniSearch alone | MiniSearch, prepared names |
+| --- | ---: | ---: | ---: | ---: |
+| Kanji, full name (田中雅美) | 100 | 100 | 100 | 100 |
+| Kanji, the first two characters (田中) | 100 | 100 | 100 | 100 |
+| Hiragana (たなかまさみ) | 0 | 87 | 0 | 81 |
+| Katakana (タナカマサミ) | 0 | 87 | 0 | 81 |
+| Published English spelling (tanaka masami) | 0 | 86 | 0 | 92 |
+| The other order (masami tanaka) | 0 | 86 | 0 | 92 |
+| Hepburn with ou and uu | 0 | 86 | 0 | 92 |
+| Kunrei (si, tu, hu) | 0 | 84 | 0 | 88 |
+| Mixed habits (si/shi, oh/ou/o, nn) | 0 | 86 | 0 | 90 |
+| Half-typed: family name and 2 letters (tanaka ma) | 0 | 79 | 0 | 85 |
+| Half-typed during Japanese input (たなかm) | 0 | 79 | 0 | 83 |
+| One typing mistake, full name | 0 | 82 | 0 | 87 |
+| One typing mistake, family name only (many share it) | 0 | 60 | 0 | 66 |
+| Nonsense shown: random syllables | 0 | 10 | 0 | 1 |
+| Nonsense shown: random letters | 0 | 0 | 0 | 0 |
+| Nonsense shown: random kana | 0 | 0.8 | 0 | 0.1 |
+
+<!-- /bench:prepared-built -->

@@ -31,9 +31,9 @@ const { entries, unsure } = reader.entries(["羽生 結弦", "田中 雅美", "�
 
 | テストの一覧と辞書 | 件数 | 正しい読み方あり（％） | 確実とされた割合（％） | 「確実」のうち正しい割合（％） |
 | --- | ---: | ---: | ---: | ---: |
-| JMnedictの人物、Nanori | 3000 | 68 | 35 | 94 |
+| JMnedictの人物、Nanori | 3000 | 67 | 37 | 93 |
 | 選手、Nanori | 4711 | 78 | 44 | 96 |
-| JMnedictの人物、NanoriとJMnedict | 3000 | 82 | 2 | 100 |
+| JMnedictの人物、NanoriとJMnedict | 3000 | 82 | 2 | 97 |
 | 選手、NanoriとJMnedict | 4711 | 87 | 3 | 98 |
 
 <!-- /bench:readings -->

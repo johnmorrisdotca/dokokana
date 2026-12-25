@@ -31,9 +31,9 @@ How often the right reading is among those indexed. “Sure” names are those w
 
 | Test list and dictionaries | Names | Right reading, % | Marked sure, % | Right among the sure, % |
 | --- | ---: | ---: | ---: | ---: |
-| JMnedict people, Nanori | 3000 | 68 | 35 | 94 |
+| JMnedict people, Nanori | 3000 | 67 | 37 | 93 |
 | Athletes, Nanori | 4711 | 78 | 44 | 96 |
-| JMnedict people, Nanori and JMnedict | 3000 | 82 | 2 | 100 |
+| JMnedict people, Nanori and JMnedict | 3000 | 82 | 2 | 97 |
 | Athletes, Nanori and JMnedict | 4711 | 87 | 3 | 98 |
 
 <!-- /bench:readings -->

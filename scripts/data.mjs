@@ -49,8 +49,8 @@ const compared = [
   {
     id: "five",
     note: word(
-      `Right person in the first five, %. ${quality.athletes.toLocaleString("en")} athletes, ${quality.searched} searched for. Every tool has the same names and readings, with both name orders.`,
-      `探している人が上位5件に入った割合（％）。選手${quality.athletes.toLocaleString("en")}人の一覧で、${quality.searched}人を検索。どのツールにも同じ名前と読み方を、「姓・名」と「名・姓」の両方の順で渡しています。`,
+      `Right person in the first five, %. ${quality.listed.toLocaleString("en")} people known for something other than sport, ${quality.searched} searched for. Every tool has the same names and readings, with both name orders.`,
+      `探している人が上位5件に入った割合（％）。スポーツ以外で知られる人物${quality.listed.toLocaleString("en")}人の一覧で、${quality.searched}人を検索。どのツールにも同じ名前と読み方を、「姓・名」と「名・姓」の両方の順で渡しています。`,
     ),
     heads: heads(way, TOOL_HEADS),
     rows: [
@@ -79,14 +79,12 @@ const compared = [
   {
     id: "built",
     note: word(
-      "Readings looked up automatically (without JMnedict), right person in the first five, %. The other tools are given the most usual reading of each part.",
-      "読み方を自動で調べた場合（JMnedictなし）に、探している人が上位5件に入った割合（％）。ほかのツールには、姓と名それぞれの最も多い読み方を渡しています。",
+      "Readings looked up automatically (without JMnedict), right person in the first five, %. Every reading here was made by Dokokana's preparing step: the other tools are given its most usual reading of each part, and a site that uses them would have to make readings itself.",
+      "読み方を自動で調べた場合（JMnedictなし）に、探している人が上位5件に入った割合（％）。この表の読み方はすべてDokokanaの準備の処理で作ったものです。ほかのツールには、姓と名それぞれの最も多い読み方を渡しています。ほかのツールだけを使うサイトは、読み方を自分で用意する必要があります。",
     ),
     heads: heads(way, TOOL_HEADS),
     rows: [
-      ...["hiragana", "english", "typo"].map((id) =>
-        row(`Athletes: ${ways[id][0]}`, `選手：${ways[id][1]}`, TOOLS.map((t) => percent(quality.built[t][id].five))),
-      ),
+      ...Object.entries(ways).map(([id, [en, ja]]) => row(en, ja, TOOLS.map((t) => percent(quality.built[t][id].five)))),
       ...["hiragana", "english", "typo"].map((id) =>
         row(`JMnedict people: ${ways[id][0]}`, `JMnedictの人物：${ways[id][1]}`, TOOLS.map((t) => percent(quality.people.found[`nanori-${t}`][id].five))),
       ),
@@ -138,6 +136,26 @@ const compared = [
     ),
   },
 ];
+
+const PREPARED = ["fuse-without", "fuse-with", "minisearch-without", "minisearch-with"];
+const prepared = (id, readings, note) => ({
+  id,
+  note,
+  heads: heads(word("Way of typing", "入力の仕方"), [
+    word("Fuse.js alone", "Fuse.jsのみ"),
+    word("Fuse.js, prepared names", "Fuse.js＋準備した名前"),
+    word("MiniSearch alone", "MiniSearchのみ"),
+    word("MiniSearch, prepared names", "MiniSearch＋準備した名前"),
+  ]),
+  rows: [
+    ...Object.entries(ways).map(([way, [en, ja]]) => row(en, ja, PREPARED.map((t) => percent(quality.prepared[`${readings}-${t}`][way].five)))),
+    ...[
+      ["random syllables", "でたらめな音節"],
+      ["random letters", "でたらめな英字"],
+      ["random kana", "でたらめなかな"],
+    ].map(([en, ja]) => row(`Nonsense shown: ${en}`, `表示されたもの：${ja}`, PREPARED.map((t) => number(Math.round(quality.prepared[`${readings}-${t}`].nonsense[en] * 10) / 10, "")))),
+  ],
+});
 
 const SIZES = ["1000", "10000", "100000"];
 const SIZE_WORDS = [word("1,000 names", "1,000件"), word("10,000 names", "1万件"), word("100,000 names", "10万件")];
@@ -206,7 +224,26 @@ function lost() {
   };
 }
 
-export const tables = [lost(), ...compared];
+export const tables = [
+  lost(),
+  ...compared,
+  prepared(
+    "prepared-given",
+    "given",
+    word(
+      "A site with kana readings: the tool alone is given the written name and the reading, and then every string Dokokana prepares from them. First five, %; nonsense is the share that showed anything.",
+      "かなの読み方があるサイトの場合。ツールのみには表記と読み方を渡し、次にDokokanaがそこから準備した文字列をすべて渡します。上位5件の割合（％）。でたらめな入力は、何か表示された割合です。",
+    ),
+  ),
+  prepared(
+    "prepared-built",
+    "built",
+    word(
+      "A site with written names only: the tool alone is given the name, and then every string Dokokana prepares, readings included. First five, %; nonsense is the share that showed anything.",
+      "表記しかないサイトの場合。ツールのみには名前を渡し、次にDokokanaが読み方を調べて準備した文字列をすべて渡します。上位5件の割合（％）。でたらめな入力は、何か表示された割合です。",
+    ),
+  ),
+];
 
 export const inLanguage = (table, language) => ({
   note: table.note[language],
