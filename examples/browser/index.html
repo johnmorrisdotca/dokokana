@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dokokana with a script tag</title>
+    <script type="importmap">
+      { "imports": { "@johnmorrisdotca/ludishtein/small": "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ludishtein@1.1/dist/small.js" } }
+    </script>
+  </head>
+  <body>
+    <input id="q" value="tanka">
+    <ul id="out" lang="ja"></ul>
+    <script type="module">
+      import { createSearch } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/dokokana@0.1.0/dist/index.js";
+
+      const search = createSearch([{ text: "田中 雅美", reading: "たなか まさみ" }]);
+      const input = document.querySelector("#q");
+      const draw = () =>
+        document.querySelector("#out").replaceChildren(
+          ...search(input.value).map(({ item }) => Object.assign(document.createElement("li"), { textContent: item.text })),
+        );
+      input.addEventListener("input", draw);
+      draw();
+    </script>
+  </body>
+</html>

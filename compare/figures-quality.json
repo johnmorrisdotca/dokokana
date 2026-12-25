@@ -1,0 +1,612 @@
+{
+ "athletes": 1000,
+ "searched": 250,
+ "given": {
+  "dokokana": {
+   "kanji": {
+    "first": 100,
+    "five": 100
+   },
+   "family": {
+    "first": 98.4,
+    "five": 100
+   },
+   "hiragana": {
+    "first": 99.6,
+    "five": 100
+   },
+   "katakana": {
+    "first": 99.6,
+    "five": 100
+   },
+   "english": {
+    "first": 97.6,
+    "five": 98
+   },
+   "reversed": {
+    "first": 97.2,
+    "five": 97.6
+   },
+   "hepburn": {
+    "first": 99.6,
+    "five": 100
+   },
+   "kunrei": {
+    "first": 99.6,
+    "five": 100
+   },
+   "mixed": {
+    "first": 99.6,
+    "five": 100
+   },
+   "half": {
+    "first": 92.4,
+    "five": 98
+   },
+   "ime": {
+    "first": 87.6,
+    "five": 99.2
+   },
+   "typo": {
+    "first": 94,
+    "five": 94.4
+   },
+   "typoFamily": {
+    "first": 44.8,
+    "five": 72
+   }
+  },
+  "includes": {
+   "kanji": {
+    "first": 100,
+    "five": 100
+   },
+   "family": {
+    "first": 99.6,
+    "five": 100
+   },
+   "hiragana": {
+    "first": 99.2,
+    "five": 100
+   },
+   "katakana": {
+    "first": 0,
+    "five": 0
+   },
+   "english": {
+    "first": 0,
+    "five": 0
+   },
+   "reversed": {
+    "first": 0,
+    "five": 0
+   },
+   "hepburn": {
+    "first": 0,
+    "five": 0
+   },
+   "kunrei": {
+    "first": 0,
+    "five": 0
+   },
+   "mixed": {
+    "first": 0,
+    "five": 0
+   },
+   "half": {
+    "first": 0,
+    "five": 0
+   },
+   "ime": {
+    "first": 0,
+    "five": 0
+   },
+   "typo": {
+    "first": 0,
+    "five": 0
+   },
+   "typoFamily": {
+    "first": 0,
+    "five": 0
+   }
+  },
+  "wanakana": {
+   "kanji": {
+    "first": 100,
+    "five": 100
+   },
+   "family": {
+    "first": 99.6,
+    "five": 100
+   },
+   "hiragana": {
+    "first": 99.2,
+    "five": 100
+   },
+   "katakana": {
+    "first": 99.2,
+    "five": 100
+   },
+   "english": {
+    "first": 75.2,
+    "five": 75.6
+   },
+   "reversed": {
+    "first": 73.6,
+    "five": 74
+   },
+   "hepburn": {
+    "first": 98.8,
+    "five": 100
+   },
+   "kunrei": {
+    "first": 94.8,
+    "five": 96
+   },
+   "mixed": {
+    "first": 70.8,
+    "five": 71.2
+   },
+   "half": {
+    "first": 78,
+    "five": 87.6
+   },
+   "ime": {
+    "first": 57.6,
+    "five": 88.4
+   },
+   "typo": {
+    "first": 3.2,
+    "five": 3.6
+   },
+   "typoFamily": {
+    "first": 0,
+    "five": 0.8
+   }
+  },
+  "match-sorter": {
+   "kanji": {
+    "first": 100,
+    "five": 100
+   },
+   "family": {
+    "first": 100,
+    "five": 100
+   },
+   "hiragana": {
+    "first": 99.6,
+    "five": 100
+   },
+   "katakana": {
+    "first": 0,
+    "five": 0
+   },
+   "english": {
+    "first": 94.8,
+    "five": 95.6
+   },
+   "reversed": {
+    "first": 95.2,
+    "five": 95.6
+   },
+   "hepburn": {
+    "first": 99.6,
+    "five": 100
+   },
+   "kunrei": {
+    "first": 73.6,
+    "five": 74
+   },
+   "mixed": {
+    "first": 74,
+    "five": 74.4
+   },
+   "half": {
+    "first": 91.6,
+    "five": 96
+   },
+   "ime": {
+    "first": 0,
+    "five": 0
+   },
+   "typo": {
+    "first": 20.8,
+    "five": 21.6
+   },
+   "typoFamily": {
+    "first": 11.2,
+    "five": 22
+   }
+  },
+  "jsmigemo": {
+   "kanji": {
+    "first": 100,
+    "five": 100
+   },
+   "family": {
+    "first": 99.6,
+    "five": 100
+   },
+   "hiragana": {
+    "first": 99.2,
+    "five": 100
+   },
+   "katakana": {
+    "first": 0,
+    "five": 0
+   },
+   "english": {
+    "first": 77.6,
+    "five": 78.4
+   },
+   "reversed": {
+    "first": 71.2,
+    "five": 71.6
+   },
+   "hepburn": {
+    "first": 95.6,
+    "five": 97.2
+   },
+   "kunrei": {
+    "first": 94,
+    "five": 95.6
+   },
+   "mixed": {
+    "first": 69.6,
+    "five": 70.4
+   },
+   "half": {
+    "first": 75.6,
+    "five": 90.8
+   },
+   "ime": {
+    "first": 88.8,
+    "five": 100
+   },
+   "typo": {
+    "first": 5.6,
+    "five": 6
+   },
+   "typoFamily": {
+    "first": 0,
+    "five": 0.8
+   }
+  },
+  "kanasearch": {
+   "kanji": {
+    "first": 100,
+    "five": 100
+   },
+   "family": {
+    "first": 99.6,
+    "five": 100
+   },
+   "hiragana": {
+    "first": 99.2,
+    "five": 100
+   },
+   "katakana": {
+    "first": 0,
+    "five": 0
+   },
+   "english": {
+    "first": 0,
+    "five": 0
+   },
+   "reversed": {
+    "first": 0,
+    "five": 0
+   },
+   "hepburn": {
+    "first": 0,
+    "five": 0
+   },
+   "kunrei": {
+    "first": 0,
+    "five": 0
+   },
+   "mixed": {
+    "first": 0,
+    "five": 0
+   },
+   "half": {
+    "first": 0,
+    "five": 0
+   },
+   "ime": {
+    "first": 0,
+    "five": 0
+   },
+   "typo": {
+    "first": 0,
+    "five": 0
+   },
+   "typoFamily": {
+    "first": 0,
+    "five": 0.4
+   }
+  }
+ },
+ "kept": {
+  "dokokana": 99.2816091954023,
+  "includes": 0,
+  "wanakana": 93.75,
+  "match-sorter": 98.49137931034483,
+  "jsmigemo": 94.25287356321839,
+  "kanasearch": 13.14655172413793
+ },
+ "nonsense": {
+  "dokokana": {
+   "random syllables": 0,
+   "random letters": 0,
+   "random kana": 0.5
+  },
+  "includes": {
+   "random syllables": 0,
+   "random letters": 0,
+   "random kana": 0
+  },
+  "wanakana": {
+   "random syllables": 0,
+   "random letters": 2,
+   "random kana": 0
+  },
+  "match-sorter": {
+   "random syllables": 0,
+   "random letters": 0,
+   "random kana": 0
+  },
+  "jsmigemo": {
+   "random syllables": 0,
+   "random letters": 0,
+   "random kana": 0
+  },
+  "kanasearch": {
+   "random syllables": 0,
+   "random letters": 0,
+   "random kana": 0
+  }
+ },
+ "built": {
+  "dokokana": {
+   "hiragana": {
+    "first": 82.8,
+    "five": 83.2
+   },
+   "english": {
+    "first": 81.2,
+    "five": 81.6
+   },
+   "typo": {
+    "first": 76.4,
+    "five": 77.2
+   }
+  },
+  "includes": {
+   "hiragana": {
+    "first": 70.8,
+    "five": 72
+   },
+   "english": {
+    "first": 0,
+    "five": 0
+   },
+   "typo": {
+    "first": 0,
+    "five": 0
+   }
+  },
+  "wanakana": {
+   "hiragana": {
+    "first": 70.8,
+    "five": 72
+   },
+   "english": {
+    "first": 52.8,
+    "five": 53.6
+   },
+   "typo": {
+    "first": 1.6,
+    "five": 2
+   }
+  },
+  "match-sorter": {
+   "hiragana": {
+    "first": 73.2,
+    "five": 73.6
+   },
+   "english": {
+    "first": 70.4,
+    "five": 71.2
+   },
+   "typo": {
+    "first": 17.2,
+    "five": 18
+   }
+  },
+  "jsmigemo": {
+   "hiragana": {
+    "first": 70.8,
+    "five": 72
+   },
+   "english": {
+    "first": 64.8,
+    "five": 65.6
+   },
+   "typo": {
+    "first": 4,
+    "five": 4.4
+   }
+  },
+  "kanasearch": {
+   "hiragana": {
+    "first": 70.8,
+    "five": 72
+   },
+   "english": {
+    "first": 0,
+    "five": 0
+   },
+   "typo": {
+    "first": 0,
+    "five": 0
+   }
+  }
+ },
+ "oneOrder": {
+  "dokokana": {
+   "first": 97.2,
+   "five": 97.6
+  },
+  "includes": {
+   "first": 0,
+   "five": 0
+  },
+  "wanakana": {
+   "first": 0.4,
+   "five": 0.4
+  },
+  "match-sorter": {
+   "first": 0.4,
+   "five": 0.4
+  },
+  "jsmigemo": {
+   "first": 0.4,
+   "five": 0.4
+  },
+  "kanasearch": {
+   "first": 0,
+   "five": 0
+  }
+ },
+ "people": {
+  "listed": 1000,
+  "searched": 250,
+  "readings": {
+   "nanori-people": {
+    "names": 3000,
+    "found": 68.3,
+    "sure": 35.36666666666667,
+    "sureFound": 94.34495758718191
+   },
+   "nanori-athletes": {
+    "names": 4711,
+    "found": 77.98768838887709,
+    "sure": 44.4491615368287,
+    "sureFound": 95.79751671442216
+   },
+   "dictionary-people": {
+    "names": 3000,
+    "found": 82.36666666666666,
+    "sure": 2.1666666666666665,
+    "sureFound": 100
+   },
+   "dictionary-athletes": {
+    "names": 4711,
+    "found": 87.20016981532584,
+    "sure": 3.0354489492676713,
+    "sureFound": 97.9020979020979
+   }
+  },
+  "found": {
+   "nanori-dokokana": {
+    "english": {
+     "first": 74.4,
+     "five": 74.4
+    },
+    "hiragana": {
+     "first": 74,
+     "five": 74
+    },
+    "typo": {
+     "first": 68.8,
+     "five": 68.8
+    }
+   },
+   "nanori-includes": {
+    "english": {
+     "first": 0,
+     "five": 0
+    },
+    "hiragana": {
+     "first": 62,
+     "five": 62
+    },
+    "typo": {
+     "first": 0,
+     "five": 0
+    }
+   },
+   "nanori-wanakana": {
+    "english": {
+     "first": 61.2,
+     "five": 61.2
+    },
+    "hiragana": {
+     "first": 62,
+     "five": 62
+    },
+    "typo": {
+     "first": 0.8,
+     "five": 0.8
+    }
+   },
+   "nanori-match-sorter": {
+    "english": {
+     "first": 63.2,
+     "five": 63.2
+    },
+    "hiragana": {
+     "first": 62.8,
+     "five": 62.8
+    },
+    "typo": {
+     "first": 13.6,
+     "five": 13.6
+    }
+   },
+   "nanori-jsmigemo": {
+    "english": {
+     "first": 75.2,
+     "five": 75.6
+    },
+    "hiragana": {
+     "first": 62,
+     "five": 62
+    },
+    "typo": {
+     "first": 4.4,
+     "five": 4.4
+    }
+   },
+   "nanori-kanasearch": {
+    "english": {
+     "first": 0,
+     "five": 0
+    },
+    "hiragana": {
+     "first": 62,
+     "five": 62
+    },
+    "typo": {
+     "first": 0,
+     "five": 0
+    }
+   },
+   "dictionary-dokokana": {
+    "english": {
+     "first": 88,
+     "five": 88.4
+    },
+    "hiragana": {
+     "first": 87.6,
+     "five": 88
+    },
+    "typo": {
+     "first": 82.8,
+     "five": 83.2
+    }
+   }
+  }
+ }
+}

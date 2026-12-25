@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jsmigemo": "0.5.2",
+    "kanasearch": "1.0.1",
+    "match-sorter": "8.4.3",
+    "wanakana": "5.3.1"
+  }
+}

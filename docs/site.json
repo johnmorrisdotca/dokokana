@@ -1,0 +1,19 @@
+{
+  "title": "Dokokana",
+  "kana": "どこかな",
+  "job": "Japanese name search",
+  "home": "overview",
+  "pitch": {
+    "en": "Finds a Japanese name in your own list however it is typed.",
+    "ja": "どう入力しても、手元の一覧から日本人の名前を見つけます。"
+  },
+  "name": {
+    "en": "Dokokana (どこかな) means \"I wonder where it is\".",
+    "ja": "Dokokana（どこかな）は、探しものをするときの言葉です。"
+  },
+  "entries": {
+    ".": { "en": "The matcher", "ja": "照合" },
+    "./build": { "en": "Readings", "ja": "読み方" },
+    "./react": { "en": "React combobox", "ja": "Reactのコンボボックス" }
+  }
+}

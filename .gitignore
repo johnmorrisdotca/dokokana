@@ -1,0 +1,15 @@
+node_modules/
+.pnpm-store/
+.env*
+!.env.example
+coverage/
+dist/
+compare/node_modules/
+compare/data/
+compare/results/
+*.tgz
+.DS_Store
+site/
+.usage/
+.docs-examples/
+test-results/

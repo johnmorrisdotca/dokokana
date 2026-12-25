@@ -1,0 +1,697 @@
+{
+ "version": 1,
+ "rules": {
+  "kana": "あa いi うu えe おo かka きki くku けke こko がga ぎgi ぐgu げge ごgo さsa しsi すsu せse そso ざza じzi ずzu ぜze ぞzo たta ちti つtu てte とto だda ぢzi づzu でde どdo なna にni ぬnu ねne のno はha ひhi ふhu へhe ほho ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa ゐi ゑe をo んn ぁa ぃi ぅu ぇe ぉo ゔvu ゃya ゅyu ょyo ゎwa ゕka ゖke",
+  "variants": "﨑崎髙高濵浜濱浜邊辺邉辺齋斉齊斉斎斉澤沢櫻桜廣広國国嶋島嶌島德徳眞真龍竜瀨瀬冨富槗橋",
+  "spellings": [
+   [
+    "tch",
+    "tty"
+   ],
+   [
+    "ttyi",
+    "tti"
+   ],
+   [
+    "sh(?=[aueo])",
+    "sy"
+   ],
+   [
+    "shi",
+    "si"
+   ],
+   [
+    "ch(?=[aueo])",
+    "ty"
+   ],
+   [
+    "chi",
+    "ti"
+   ],
+   [
+    "tsu",
+    "tu"
+   ],
+   [
+    "jy",
+    "zy"
+   ],
+   [
+    "j(?=[aueo])",
+    "zy"
+   ],
+   [
+    "ji",
+    "zi"
+   ],
+   [
+    "fu",
+    "hu"
+   ],
+   [
+    "dzu|du",
+    "zu"
+   ],
+   [
+    "di",
+    "zi"
+   ],
+   [
+    "dy",
+    "zy"
+   ],
+   [
+    "cy",
+    "ty"
+   ],
+   [
+    "wo",
+    "o"
+   ],
+   [
+    "m(?=[bpm])",
+    "n"
+   ],
+   [
+    "oh(?![aeiouy])",
+    "o"
+   ],
+   [
+    "o[ou]+",
+    "o"
+   ],
+   [
+    "([aiue])\\1+",
+    "$1"
+   ],
+   [
+    "nn+",
+    "n"
+   ]
+  ],
+  "unfinished": [
+   [
+    "tch$",
+    "t"
+   ],
+   [
+    "sh$",
+    "s"
+   ],
+   [
+    "ch$",
+    "t"
+   ],
+   [
+    "ts$",
+    "t"
+   ],
+   [
+    "dz$",
+    "z"
+   ],
+   [
+    "tc$",
+    "t"
+   ],
+   [
+    "j$",
+    "z"
+   ],
+   [
+    "f$",
+    "h"
+   ],
+   [
+    "c$",
+    "t"
+   ]
+  ]
+ },
+ "fold": [
+  {
+   "input": "tanaka",
+   "form": "tanaka"
+  },
+  {
+   "input": "TANAKA",
+   "form": "tanaka"
+  },
+  {
+   "input": "Ｔａｎａｋａ",
+   "form": "tanaka"
+  },
+  {
+   "input": "たなか",
+   "form": "tanaka"
+  },
+  {
+   "input": "タナカ",
+   "form": "tanaka"
+  },
+  {
+   "input": "ﾀﾅｶ",
+   "form": "tanaka"
+  },
+  {
+   "input": "田中",
+   "form": "田中"
+  },
+  {
+   "input": "髙橋 﨑",
+   "form": "高橋崎"
+  },
+  {
+   "input": "Tōkyō",
+   "form": "tokyo"
+  },
+  {
+   "input": "toukyou",
+   "form": "tokyo"
+  },
+  {
+   "input": "tohkyoh",
+   "form": "tokyo"
+  },
+  {
+   "input": "とうきょう",
+   "form": "tokyo"
+  },
+  {
+   "input": "satō",
+   "form": "sato"
+  },
+  {
+   "input": "satou",
+   "form": "sato"
+  },
+  {
+   "input": "satoh",
+   "form": "sato"
+  },
+  {
+   "input": "shimizu",
+   "form": "simizu"
+  },
+  {
+   "input": "simizu",
+   "form": "simizu"
+  },
+  {
+   "input": "しみず",
+   "form": "simizu"
+  },
+  {
+   "input": "tsutsumi",
+   "form": "tutumi"
+  },
+  {
+   "input": "tutumi",
+   "form": "tutumi"
+  },
+  {
+   "input": "chiba",
+   "form": "tiba"
+  },
+  {
+   "input": "tiba",
+   "form": "tiba"
+  },
+  {
+   "input": "fujita",
+   "form": "huzita"
+  },
+  {
+   "input": "huzita",
+   "form": "huzita"
+  },
+  {
+   "input": "jun'ichi",
+   "form": "zyuniti"
+  },
+  {
+   "input": "じゅんいち",
+   "form": "zyuniti"
+  },
+  {
+   "input": "junnichi",
+   "form": "zyuniti"
+  },
+  {
+   "input": "homma",
+   "form": "honma"
+  },
+  {
+   "input": "honma",
+   "form": "honma"
+  },
+  {
+   "input": "ほんま",
+   "form": "honma"
+  },
+  {
+   "input": "hattori",
+   "form": "hattori"
+  },
+  {
+   "input": "はっとり",
+   "form": "hattori"
+  },
+  {
+   "input": "matchan",
+   "form": "mattyan"
+  },
+  {
+   "input": "まっちゃん",
+   "form": "mattyan"
+  },
+  {
+   "input": "ohashi",
+   "form": "ohasi"
+  },
+  {
+   "input": "oohashi",
+   "form": "ohasi"
+  },
+  {
+   "input": "おおはし",
+   "form": "ohasi"
+  },
+  {
+   "input": "yuuki",
+   "form": "yuki"
+  },
+  {
+   "input": "yuki",
+   "form": "yuki"
+  },
+  {
+   "input": "ゆうき",
+   "form": "yuki"
+  },
+  {
+   "input": "ryouta",
+   "form": "ryota"
+  },
+  {
+   "input": "ryota",
+   "form": "ryota"
+  },
+  {
+   "input": "りょうた",
+   "form": "ryota"
+  },
+  {
+   "input": "shin'ya",
+   "form": "sinya"
+  },
+  {
+   "input": "ジェーン",
+   "form": "zien"
+  }
+ ],
+ "queryForms": [
+  {
+   "input": "tana",
+   "forms": [
+    "tana"
+   ]
+  },
+  {
+   "input": "tanak",
+   "forms": [
+    "tanak"
+   ]
+  },
+  {
+   "input": "sh",
+   "forms": [
+    "s"
+   ]
+  },
+  {
+   "input": "ch",
+   "forms": [
+    "t"
+   ]
+  },
+  {
+   "input": "ts",
+   "forms": [
+    "t"
+   ]
+  },
+  {
+   "input": "j",
+   "forms": [
+    "z"
+   ]
+  },
+  {
+   "input": "f",
+   "forms": [
+    "h"
+   ]
+  },
+  {
+   "input": "hom",
+   "forms": [
+    "hom",
+    "hon"
+   ]
+  },
+  {
+   "input": "たなk",
+   "forms": [
+    "tanak"
+   ]
+  },
+  {
+   "input": "さとうy",
+   "forms": [
+    "satoy"
+   ]
+  },
+  {
+   "input": "matc",
+   "forms": [
+    "mat"
+   ]
+  },
+  {
+   "input": "",
+   "forms": []
+  }
+ ],
+ "list": [
+  {
+   "text": "田中 雅美",
+   "reading": "たなか まさみ"
+  },
+  {
+   "text": "田中希実",
+   "reading": "たなか のぞみ"
+  },
+  {
+   "text": "佐藤 翼",
+   "reading": [
+    [
+     "さとう"
+    ],
+    [
+     "つばさ",
+     "たすく"
+    ]
+   ]
+  },
+  {
+   "text": "髙橋 尚子",
+   "reading": "たかはし なおこ"
+  },
+  {
+   "text": "清水 翔",
+   "reading": "しみず しょう"
+  },
+  {
+   "text": "本間 淳一",
+   "reading": "ほんま じゅんいち"
+  },
+  {
+   "text": "大野 智",
+   "reading": "おおの さとし"
+  },
+  {
+   "text": "John Smith"
+  },
+  {
+   "text": "山田 太郎",
+   "latin": "Taro Yamada"
+  }
+ ],
+ "search": [
+  {
+   "query": "tanaka",
+   "found": [
+    [
+     0,
+     "whole"
+    ],
+    [
+     1,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "たなか",
+   "found": [
+    [
+     0,
+     "whole"
+    ],
+    [
+     1,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "タナカ",
+   "found": [
+    [
+     0,
+     "whole"
+    ],
+    [
+     1,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "田中",
+   "found": [
+    [
+     0,
+     "whole"
+    ],
+    [
+     1,
+     "start"
+    ]
+   ]
+  },
+  {
+   "query": "tanka",
+   "found": [
+    [
+     0,
+     "typo"
+    ],
+    [
+     1,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "tanak",
+   "found": [
+    [
+     0,
+     "start"
+    ],
+    [
+     1,
+     "start"
+    ]
+   ]
+  },
+  {
+   "query": "masami tanaka",
+   "found": [
+    [
+     0,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "tanaka masami",
+   "found": [
+    [
+     0,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "たなかm",
+   "found": [
+    [
+     0,
+     "start"
+    ],
+    [
+     1,
+     "start"
+    ]
+   ]
+  },
+  {
+   "query": "tasuku",
+   "found": [
+    [
+     2,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "satoh",
+   "found": [
+    [
+     2,
+     "whole"
+    ],
+    [
+     6,
+     "start"
+    ]
+   ]
+  },
+  {
+   "query": "高橋",
+   "found": [
+    [
+     3,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "takahasi",
+   "found": [
+    [
+     3,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "simizu sho",
+   "found": [
+    [
+     4,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "shimizu shou",
+   "found": [
+    [
+     4,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "honma junnichi",
+   "found": [
+    [
+     5,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "homma",
+   "found": [
+    [
+     5,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "ono",
+   "found": [
+    [
+     6,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "oono",
+   "found": [
+    [
+     6,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "smith john",
+   "found": [
+    [
+     7,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "yamada tarou",
+   "found": [
+    [
+     8,
+     "whole"
+    ]
+   ]
+  },
+  {
+   "query": "yamdaa",
+   "found": [
+    [
+     8,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "takahahsi naoko",
+   "found": [
+    [
+     3,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "nozo",
+   "found": [
+    [
+     1,
+     "start"
+    ]
+   ]
+  },
+  {
+   "query": "az",
+   "found": []
+  },
+  {
+   "query": "zzzzzz",
+   "found": []
+  },
+  {
+   "query": "ばばば",
+   "found": []
+  },
+  {
+   "query": "",
+   "found": []
+  }
+ ]
+}

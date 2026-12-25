@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokokana: find a Japanese name however it is typed</title>
+  <meta name="description" content="Search a list of Japanese names by kanji, kana or any common Latin spelling, while typing, with typing mistakes, in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='70' font-size='56' text-anchor='middle' fill='white'%3Eど%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="family.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="intro">
+      <h1>Dokokana<span lang="ja">どこかな</span></h1>
+      <p data-say="pitch">Finds a Japanese name in your own list however it is typed: kanji, kana or Latin letters, while typing, with typing mistakes.</p>
+      <p class="name" data-say="name">Dokokana (どこかな) means “I wonder where it is”.</p>
+    </div>
+    <nav aria-label="Site">
+      <a data-docs href="docs/" data-say="docs">Docs</a>
+      <a href="api.html">API</a>
+      <kazoku-language-picker languages="en ja" address storage="dokokana.lang"></kazoku-language-picker>
+      <kazoku-menu which="menu" class="fam-menu">
+        <div class="fam-menu-row"><span class="fam-menu-label" data-say="theme">Theme</span><kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch></div>
+        <div class="fam-menu-row fam-menu-links"><a href="https://github.com/johnmorrisdotca/dokokana">GitHub</a><a href="https://www.npmjs.com/package/@johnmorrisdotca/dokokana">npm</a></div>
+      </kazoku-menu>
+    </nav>
+  </header>
+
+  <noscript><p>This page needs JavaScript. The guides can be read in <a href="docs/">the documentation</a>.</p></noscript>
+
+  <div class="fam-panels">
+    <div class="fam-tabs" role="tablist">
+      <button type="button" role="tab" id="tab-try" aria-controls="try" data-say="try">Try it</button>
+      <button type="button" role="tab" id="tab-box" aria-controls="box" data-say="box">The box</button>
+      <button type="button" role="tab" id="tab-how" aria-controls="how" data-say="how">How it works</button>
+      <button type="button" role="tab" id="tab-compare" aria-controls="compare" data-say="compare">Compare</button>
+    </div>
+
+    <section class="fam-panel" id="try" role="tabpanel" aria-labelledby="tab-try">
+      <label class="fam-label" for="q" data-say="search">Search 500 made-up people</label>
+      <input id="q" class="fam-field" type="text" autocomplete="off" spellcheck="false">
+      <fieldset class="buttons" id="examples" data-say-label="examples" aria-label="Examples"></fieldset>
+      <span class="fam-label" data-say="readings">Readings</span>
+      <fieldset class="fam-seg" id="source" data-say-label="readings" aria-label="Readings">
+        <button type="button" data-source="site" aria-pressed="true" data-say="site">From the site's data</button>
+        <button type="button" data-source="auto" aria-pressed="false" data-say="auto">Looked up automatically</button>
+      </fieldset>
+      <div class="columns">
+        <div class="column"><h2><span data-say="ours">Dokokana</span><span id="ours-count" role="status"></span></h2><ul id="ours" class="people" lang="ja"></ul></div>
+        <div class="column"><h2><span data-say="plain">Plain “includes”</span><span id="plain-count"></span></h2><ul id="plain" class="people" lang="ja"></ul></div>
+      </div>
+      <p class="quiet" data-say="shown">The first 20 are shown. Both lists are given the same names and readings. A wavy line marks a reading that was looked up wrongly.</p>
+      <p id="measured"></p>
+      <p class="quiet" data-say="people">No person here is real: the names are put together at random by Nanori.</p>
+    </section>
+
+    <section class="fam-panel" id="box" role="tabpanel" aria-labelledby="tab-box" hidden>
+      <div id="combobox"></div>
+    </section>
+
+    <section class="fam-panel" id="how" role="tabpanel" aria-labelledby="tab-how" hidden>
+      <p data-say="howText">Kana and the common Latin spellings are brought to one form, so that しみず, shimizu and simizu are the same. The names are brought to the same form once, when the list is loaded.</p>
+      <p><span class="fam-label" data-say="form">What you type, in the common form</span> <code id="form"></code></p>
+      <p><a data-guide="how-it-works" href="docs/guides/how-it-works.html" data-say="howLink">How it works</a></p>
+    </section>
+
+    <section class="fam-panel" id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <fieldset class="buttons" id="tables" data-say-label="table" aria-label="Table"></fieldset>
+      <p id="table-note"></p>
+      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard -->
+      <section id="table" class="table" tabindex="0" data-say-label="compare" aria-label="Compare"></section>
+    </section>
+  </div>
+
+  <footer><code>npm install @johnmorrisdotca/dokokana</code><span><a href="https://github.com/johnmorrisdotca/dokokana/blob/main/LICENSE">MIT</a> © John Morris</span></footer>
+  <kazoku-page-credits credits="Names from Nanori (Wikidata, CC0). Automatic readings: Nanori and Kirimoji." credits-ja="名前：Nanori（Wikidata、CC0）。自動の読み方：NanoriとKirimoji。" href="licences.txt"></kazoku-page-credits>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

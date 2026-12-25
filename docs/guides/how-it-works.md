@@ -1,0 +1,34 @@
+---
+title: "How it works"
+section: explanation
+order: 5
+description: "The common form, the order of results and typing mistakes."
+---
+
+## One common form
+
+Kana and Latin spellings are brought to one form before they are compared:
+
+- katakana becomes hiragana, full-width and half-width letters become ordinary ones, and old kanji forms such as 髙 and 﨑 become 高 and 崎;
+- kana become Latin letters;
+- the spellings of one sound become one: shi and si, chi and ti, tsu and tu, fu and hu, ji and zi, ja and zya;
+- long vowels are shortened: ou, oo, ō and oh become o;
+- nn becomes n, and m before b, p or m becomes n.
+
+So しみず, shimizu and simizu are one. The rules come from the two romanizations in common use, Hepburn and Kunrei-shiki, and from how people type.
+
+## While typing
+
+A query may end half way through a syllable: `tanak`, `たなk`, `sh`. The unfinished end is read as what it can still become.
+
+## Order of results
+
+A whole name or word first, then the start of one, then inside. Within one kind, the order of your list.
+
+## Typing mistakes
+
+Only when nothing else matches, and the query has four Latin letters or more: one mistake, or two from ten letters. A swap of neighbouring letters is one mistake. The distance is computed by [Ludishtein](https://github.com/johnmorrisdotca/ludishtein).
+
+## Other languages
+
+The rules are data in `test/cases.json`, with the answers every version must give. See `PORT.md`.

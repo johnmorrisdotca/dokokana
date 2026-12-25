@@ -1,0 +1,127 @@
+{
+  "name": "@johnmorrisdotca/dokokana",
+  "version": "0.1.0",
+  "description": "Dokokana どこかな — Japanese name search: find a name however it is typed: kanji, kana or any common Latin spelling, while typing, with typing mistakes. A small matcher, a build step for readings and a React combobox. どう入力しても日本人の名前が見つかる検索。",
+  "keywords": [
+    "japanese",
+    "japanese-names",
+    "japanese-search",
+    "name-search",
+    "romaji",
+    "romaji-search",
+    "kana",
+    "hiragana",
+    "katakana",
+    "kanji",
+    "furigana",
+    "hepburn",
+    "kunrei",
+    "romanization",
+    "fuzzy-search",
+    "typo-tolerant",
+    "misspelling",
+    "autocomplete",
+    "typeahead",
+    "combobox",
+    "search-as-you-type",
+    "ime",
+    "accessibility",
+    "wai-aria",
+    "react",
+    "search",
+    "filter",
+    "typescript",
+    "browser",
+    "esm",
+    "日本語",
+    "名前検索",
+    "人名",
+    "ローマ字",
+    "ふりがな",
+    "ひらがな",
+    "あいまい検索",
+    "オートコンプリート"
+  ],
+  "homepage": "https://johnmorrisdotca.github.io/dokokana/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/dokokana.git"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmorrisdotca/dokokana/issues"
+  },
+  "license": "MIT",
+  "author": "John Morris",
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./build": { "types": "./dist/build.d.ts", "default": "./dist/build.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "CHANGELOG.md"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && pnpm build",
+    "test": "vitest run",
+    "test:browser": "pnpm site && playwright test",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json",
+    "cases": "pnpm build && node scripts/port-cases.mjs",
+    "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site",
+    "docs:site": "pnpm build && kazoku-docs-site build && node scripts/ja-titles.mjs",
+    "docs:check": "pnpm build && kazoku-docs-site check",
+    "dev": "pnpm site && pnpm docs:site && node scripts/dev.mjs",
+    "test:usage": "pnpm build && node scripts/check-usage.mjs",
+    "check:standard": "node scripts/check-standard.mjs",
+    "check:pages": "node scripts/tables.mjs --check",
+    "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm check:pages && pnpm check:standard"
+  },
+  "dependencies": {
+    "@johnmorrisdotca/ludishtein": "^1.1.0"
+  },
+  "peerDependencies": {
+    "@johnmorrisdotca/kirimoji": ">=0.1.1",
+    "@johnmorrisdotca/nanori": ">=0.5.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@johnmorrisdotca/kirimoji": { "optional": true },
+    "@johnmorrisdotca/nanori": { "optional": true },
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "^1.20.0",
+    "@johnmorrisdotca/kirimoji": "0.1.1",
+    "@johnmorrisdotca/nanori": "0.5.0",
+    "@playwright/test": "1.64.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.2",
+    "pagefind": "^1.6.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "~5.9.0",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "publishConfig": { "access": "public" },
+  "family": {
+    "notApplicable": {
+      "embed": "a search box over the site's own list: there is nothing of ours to frame",
+      "embed-panel": "no embed page, so there is no code for one to copy",
+      "iframe": "no embed page to frame",
+      "vue": "no Vue component: createSearch returns plain objects that any framework shows",
+      "svelte": "no Svelte component: createSearch returns plain objects that any framework shows",
+      "angular": "no Angular component: createSearch returns plain objects that any framework shows",
+      "page-frame": "the demo writes the family demos' header by hand, as Kirimoji's does; the credit line is kazoku-page-credits",
+      "family-files": "the shared styles, parts and docs site come from kazoku-ui, but its family list does not hold this package yet"
+    }
+  }
+}

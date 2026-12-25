@@ -1,0 +1,55 @@
+---
+title: "Reactのコンボボックス"
+section: how-to
+order: 4
+description: "React用の入力欄と候補の一覧。"
+---
+
+```tsx
+import { DokokanaCombobox } from "@johnmorrisdotca/dokokana/react";
+
+const entry = (player) => ({ text: player.name, reading: player.kana });
+
+export function PlayerSearch({ players, onPick }) {
+  return <DokokanaCombobox items={players} entry={entry} label="選手" language="ja" onSelect={onPick} />;
+}
+```
+
+`items` と `entry` は、描画のたびに同じものを渡してください。変わると、一覧の準備をやり直します。
+
+| プロパティ | 内容 |
+| --- | --- |
+| `items`、`entry` | 一覧と、各項目の検索対象 |
+| `label` | 入力欄の名前（画面に表示されます） |
+| `onSelect(item, index)` | 候補を選んだときに呼ばれます |
+| `language` | 部品が使う言葉。`"en"` か `"ja"` |
+| `limit`、`typos` | 候補の最大数（初期値は10）、打ち間違いを探すかどうか |
+| `renderItem(found)` | 候補の行を自分で作る |
+| `className`、`inputProps` | スタイルと入力欄の設定 |
+
+## キー操作
+
+下矢印キーと上矢印キーで候補を移動し、Enterで選びます。Escで一覧を閉じ、もう一度Escを押すと入力を消します。
+
+日本語の変換中は、これらのキーは日本語入力（IME）が使います。Enterは変換の確定になり、候補は選ばれません。候補は、確定する前から表示されます。
+
+## 読み上げソフト
+
+入力欄は `combobox`、候補は `listbox` です。候補の件数が読み上げられます。
+
+## スタイル
+
+画面に見える部分には、スタイルを指定していません。`className` を指定して、その中の `label`、`input`、`ul[role=listbox]`、`li[role=option]`、`li[aria-selected="true"]` にスタイルを付けてください。
+
+## 候補の表示を自分で作る
+
+```ts
+import { useDokokana } from "@johnmorrisdotca/dokokana/react";
+
+const players = [{ name: "田中 雅美", kana: "たなか まさみ" }];
+const entry = (player: (typeof players)[number]) => ({ text: player.name, reading: player.kana });
+
+export function useFound(query: string) {
+  return useDokokana(players, query, { entry, limit: 20 });
+}
+```
