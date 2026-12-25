@@ -25,24 +25,42 @@ const data = (name) => new URL(`./data/${name}`, import.meta.url);
  * 1,000 are the list the figures are measured on; `skip` 1,000 to work on names that are not in it.
  */
 export function athletes(size = 1000, skip = 0) {
-  const all = Object.values(JSON.parse(readFileSync(data("athletes-raw.json")))).filter(
-    (a) =>
-      /^[\u3400-\u9fff々ヶノケ\s　]+$/.test(a.ja) &&
-      /^[ぁ-ゖー]+[\s　][ぁ-ゖー]+$/.test(a.kana) &&
-      /^[\p{Script=Latin}'’-]+ [\p{Script=Latin}'’-]+$/u.test(a.en),
-  );
-  const rest = shuffle(rng(1), all).slice(1000);
-  return shuffle(rng(2), rest)
-    .slice(skip, skip + size)
+  const rest = shuffle(rng(1), wikidata("athletes-raw.json")).slice(1000);
+  return chosen(shuffle(rng(2), rest).slice(skip, skip + size));
+}
+
+/**
+ * People known for something other than sport, who are in none of the other lists. Nothing was worked on them: they
+ * are what the published figures are measured on.
+ */
+export function fresh(size = 1000) {
+  const squeeze = (name) => name.replace(/[\s　]+/g, "");
+  const seen = new Set([...wikidata("athletes-raw.json").map((a) => squeeze(a.ja)), ...people().map((a) => a.text)]);
+  const athlete = JSON.parse(readFileSync(data("athletes-raw.json")));
+  const others = wikidata("others-raw.json").filter((a) => !athlete[a.id] && !seen.has(squeeze(a.ja)));
+  return chosen(shuffle(rng(4), others).slice(0, size));
+}
+
+const wikidata = (file) =>
+  Object.entries(JSON.parse(readFileSync(data(file))))
+    .map(([id, a]) => ({ id, ...a }))
+    .filter(
+      (a) =>
+        /^[\u3400-\u9fff々ヶノケ\s　]+$/.test(a.ja) &&
+        /^[ぁ-ゖー]+[\s　][ぁ-ゖー]+$/.test(a.kana) &&
+        /^[\p{Script=Latin}'’-]+ [\p{Script=Latin}'’-]+$/u.test(a.en),
+    );
+
+const chosen = (rows) =>
+  rows
     .sort((a, b) => b.n - a.n)
     .map((a) => {
       const [given, family] = a.en.split(" ");
       return { text: a.ja.replace(/[\s　]+/g, ""), kana: a.kana.replace(/[\s　]+/, " "), written: a.ja, english: `${family} ${given}` };
     });
-}
 
 /** Full names of particular people in JMnedict (EDRDG): kanji, one kana reading, a Latin spelling. */
-export function people(size = 3000) {
+export function people(size = 3000, skip = 0) {
   const xml = gunzipSync(readFileSync(data("JMnedict.xml.gz"))).toString("utf8");
   const out = [];
   for (const entry of xml.split("<entry>")) {
@@ -55,5 +73,5 @@ export function people(size = 3000) {
     if (!/^[A-Z][a-z'’-]+ [A-Z][a-z'’-]+$/.test(det)) continue;
     out.push({ text: keb, kana: reb, english: det.toLowerCase() });
   }
-  return shuffle(rng(3), out).slice(0, size);
+  return shuffle(rng(3), out).slice(skip, skip + size);
 }
