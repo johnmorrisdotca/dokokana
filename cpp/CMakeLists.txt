@@ -1,0 +1,71 @@
+cmake_minimum_required(VERSION 3.21)
+project(dokokana VERSION 0.1.0 LANGUAGES CXX
+    DESCRIPTION "Find Japanese names by kanji, kana or romaji")
+
+include(GNUInstallDirs)
+option(DOKOKANA_INSTALL "Add the install rules" ${PROJECT_IS_TOP_LEVEL})
+option(DOKOKANA_TESTS "Build the tests and example" ${PROJECT_IS_TOP_LEVEL})
+option(DOKOKANA_BENCHMARK "Build the search benchmark" OFF)
+
+add_library(dokokana STATIC src/entry.cpp src/fold.cpp src/near.cpp src/ranges.cpp src/search.cpp src/unicode.cpp)
+add_library(dokokana::dokokana ALIAS dokokana)
+target_compile_features(dokokana PUBLIC cxx_std_17)
+target_include_directories(dokokana PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+set_target_properties(dokokana PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF
+    POSITION_INDEPENDENT_CODE ON)
+
+function(dokokana_warnings target)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /utf-8 $<$<BOOL:${DOKOKANA_TESTS}>:/WX>)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic $<$<BOOL:${DOKOKANA_TESTS}>:-Werror>)
+    endif()
+endfunction()
+dokokana_warnings(dokokana)
+
+if(DOKOKANA_INSTALL)
+    include(CMakePackageConfigHelpers)
+    set(config_dir ${CMAKE_INSTALL_LIBDIR}/cmake/dokokana)
+    write_basic_package_version_file(dokokanaConfigVersion.cmake COMPATIBILITY SameMinorVersion)
+    install(TARGETS dokokana EXPORT dokokanaTargets ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+    install(FILES include/dokokana.hpp DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+    install(FILES LICENSE DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/dokokana)
+    install(EXPORT dokokanaTargets FILE dokokanaConfig.cmake NAMESPACE dokokana:: DESTINATION ${config_dir})
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dokokanaConfigVersion.cmake DESTINATION ${config_dir})
+endif()
+
+if(DOKOKANA_TESTS)
+    enable_testing()
+    find_package(Threads REQUIRED)
+    find_program(NODE_EXECUTABLE node REQUIRED)
+    add_test(NAME tables COMMAND "${NODE_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/../scripts/rust-tables.mjs" --cpp --check)
+    add_test(NAME fixtures COMMAND "${NODE_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/test/fixtures.mjs" --check)
+
+    # Run the exact example in the guide against both the build and the installed library.
+    file(READ README.md guide)
+    file(READ example/example.cpp example)
+    string(REPLACE "\r\n" "\n" guide "${guide}")
+    string(REPLACE "\r\n" "\n" example "${example}")
+    string(FIND "${guide}" "```cpp\n${example}```" snippet)
+    if(snippet EQUAL -1)
+        message(FATAL_ERROR "The README example differs from example/example.cpp")
+    endif()
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS README.md example/example.cpp)
+    add_executable(dokokana_example example/example.cpp)
+    target_link_libraries(dokokana_example PRIVATE dokokana::dokokana)
+    dokokana_warnings(dokokana_example)
+    add_test(NAME example COMMAND dokokana_example)
+
+    add_executable(dokokana_test test/test.cpp test/cases.cpp)
+    target_link_libraries(dokokana_test PRIVATE dokokana::dokokana Threads::Threads)
+    dokokana_warnings(dokokana_test)
+    add_test(NAME dokokana COMMAND dokokana_test "${CMAKE_CURRENT_SOURCE_DIR}/test/cases.txt")
+endif()
+
+if(DOKOKANA_BENCHMARK)
+    add_executable(dokokana_benchmark benchmark/main.cpp)
+    target_link_libraries(dokokana_benchmark PRIVATE dokokana::dokokana)
+    dokokana_warnings(dokokana_benchmark)
+endif()
