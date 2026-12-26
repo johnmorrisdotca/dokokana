@@ -10,10 +10,15 @@ export interface Ready {
 }
 
 export function ready(query: string): Ready {
-  // One word of bits holds 31 letters, longer than a name.
+  // One word of bits holds the first 31 UTF-16 units.
   const size = Math.min(query.length, 31);
-  const places = new Int32Array(128);
-  for (let i = 0; i < size; i++) places[query.charCodeAt(i) & 127] = (places[query.charCodeAt(i) & 127] as number) | (1 << i);
+  let capacity = 128;
+  for (let i = 0; i < size; i++) capacity = Math.max(capacity, query.charCodeAt(i) + 1);
+  const places = new Int32Array(capacity);
+  for (let i = 0; i < size; i++) {
+    const code = query.charCodeAt(i);
+    places[code] = (places[code] as number) | (1 << i);
+  }
   return { size, places };
 }
 
@@ -49,7 +54,8 @@ export function nearest({ size, places }: Ready, hay: string, most: number): num
     let length = 0;
     let code = hay.charCodeAt(at);
     while (code !== BAR && length <= size + most) {
-      const here = places[code & 127] as number;
+      // Unlike the sieve, the distance needs an exact match of the entire unit.
+      const here = places[code] ?? 0;
       const swapped = ((~same & here) << 1) & before;
       same = (((here & up) + up) ^ up) | here | down | swapped;
       let more = down | ~(same | up);

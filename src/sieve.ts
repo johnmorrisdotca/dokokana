@@ -34,16 +34,29 @@ export function sieve(marks: Marks, query: string, most: number): (place: number
   const size = Math.min(query.length, 31);
   const letters = new Int32Array(size);
   const pairs = new Int32Array(size);
+  let needed = 0;
+  let needLow = 0;
+  let needHigh = 0;
   for (let i = 0; i < size; i++) {
     letters[i] = 1 << (query.charCodeAt(i) & 31);
-    if (i > 0) pairs[i] = pair(query.charCodeAt(i - 1), query.charCodeAt(i));
+    needed |= letters[i] as number;
+    if (i > 0) {
+      const bit = pair(query.charCodeAt(i - 1), query.charCodeAt(i));
+      pairs[i] = bit;
+      if (bit < 32) needLow |= 1 << bit;
+      else needHigh |= 1 << bit;
+    }
   }
   return (place) => {
     const held = marks[place * 3] as number;
-    let lacking = 0;
-    for (let i = 0; i < size; i++) if (!(held & (letters[i] as number)) && ++lacking > most) return true;
+    // Count occurrences only when a bit is missing. Collisions can only hide a missing letter or pair.
+    if ((held & needed) !== needed) {
+      let lacking = 0;
+      for (let i = 0; i < size; i++) if (!(held & (letters[i] as number)) && ++lacking > most) return true;
+    }
     const low = marks[place * 3 + 1] as number;
     const high = marks[place * 3 + 2] as number;
+    if ((low & needLow) === needLow && (high & needHigh) === needHigh) return false;
     let spoiled = 0;
     for (let i = 1; i < size; i++) {
       const bit = pairs[i] as number;
