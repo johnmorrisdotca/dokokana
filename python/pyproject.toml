@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dokokana"
+version = "0.1.0"
+description = "Dokokana どこかな finds Japanese names in a list by kanji, kana or romaji, while typing and with typing mistakes. No dependencies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "John Morris" }]
+requires-python = ">=3.10"
+keywords = [
+    "japanese", "japanese-names", "name-search", "kanji", "hiragana", "katakana", "romaji", "furigana",
+    "hepburn", "kunrei", "fuzzy-search", "autocomplete", "typo-tolerant", "名前", "人名", "名前検索", "ふりがな", "ローマ字",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Natural Language :: Japanese",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+dokokana = "dokokana._cli:main"
+
+[project.urls]
+Homepage = "https://johnmorrisdotca.github.io/dokokana/"
+Documentation = "https://github.com/johnmorrisdotca/dokokana/tree/main/python#readme"
+Source = "https://github.com/johnmorrisdotca/dokokana"
+Changelog = "https://github.com/johnmorrisdotca/dokokana/blob/main/python/CHANGELOG.md"
+Issues = "https://github.com/johnmorrisdotca/dokokana/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["dokokana"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+dokokana = ["py.typed", "data/*.json"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["A", "B", "BLE", "C4", "E", "F", "I", "ISC", "PIE", "PLE", "RET", "RUF", "SIM", "UP", "W"]
+ignore = ["RUF001", "RUF002", "RUF003"]

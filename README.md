@@ -39,6 +39,12 @@ search("satoh");   // 佐藤 翼
 search("masami tanaka"); // 田中 雅美, either name order / 姓名どちらの順でも
 ```
 
+## Python / Python版
+
+The [Python matcher](python/README.md) runs on Python 3.10 or later with no dependencies. Supply your own readings for kanji names.
+
+[Python版](python/README.md)はPython 3.10以降で動作し、ほかのパッケージは必要ありません。漢字の名前には読み方を指定してください。
+
 ## React
 
 ```tsx
