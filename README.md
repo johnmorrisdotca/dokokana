@@ -45,6 +45,12 @@ The [Python matcher](python/README.md) runs on Python 3.10 or later with no depe
 
 [Python版](python/README.md)はPython 3.10以降で動作し、ほかのパッケージは必要ありません。漢字の名前には読み方を指定してください。
 
+## Rust / Rust版
+
+The [Rust crate](rust/README.md) runs on Rust 1.80 or later with no dependencies. Supply readings for kanji names and get the matching ranges in bytes, UTF-16 units or characters. Install it with `cargo add dokokana`.
+
+[Rust版](rust/README.md)はRust 1.80以降で動作し、ほかのクレートは必要ありません。漢字の名前には読み方を指定します。一致した範囲はバイト、UTF-16のコード単位、文字で取得できます。`cargo add dokokana` で追加できます。
+
 ## React
 
 ```tsx
