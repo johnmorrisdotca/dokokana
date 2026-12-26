@@ -28,7 +28,7 @@ jobs:
           node-version: 26.15.1
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: "3.15"
       - run: node scripts/rust-tables.mjs --check
         working-directory: .
       - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
@@ -55,6 +55,6 @@ jobs:
           node-version: 26.15.1
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: "3.15"
       - run: rustup toolchain install ${{ matrix.rust }} --profile minimal && rustup default ${{ matrix.rust }}
       - run: cargo test --release --locked
