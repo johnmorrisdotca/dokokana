@@ -37,24 +37,24 @@ def _within(up: int, down: int, length: int, size: int, most: int) -> bool:
 
 class Distance:
     def __init__(self, query: str, most: int) -> None:
-        self.query = query
-        self.size = min(len(query), 31)
+        self.query = query[:31]
+        self.size = len(self.query)
         self.most = most
-        self.places = [0] * 128
-        for i, char in enumerate(query[: self.size]):
-            self.places[ord(char) & 127] |= 1 << i
+        self.places: dict[str, int] = {}
+        for i, char in enumerate(self.query):
+            self.places[char] = self.places.get(char, 0) | (1 << i)
 
     def hits(self, index: Index, scores: dict[int, float], limit: int | None) -> None:
         # A swap can touch two pieces. With 2m + 1 pieces, at least one
         # must be intact. Short pieces occur too often to help.
         count = 2 * self.most + 1
-        size = len(self.query)
+        size = self.size
         candidates: Iterable[str] = index.groups.keys()
         if size >= 3 * count:
             pieces = [self.query[i * size // count : (i + 1) * size // count] for i in range(count)]
             candidates = {hay for piece in pieces for hay in index.containing(piece)}
 
-        codes = [ord(char) for char in self.query[: self.size]]
+        codes = [ord(char) for char in self.query]
         letters, repeats = _masks(1 << (code & 31) for code in codes)
         pairs, repeated_pairs = _masks(1 << ((a * 31 + b) & 63) for a, b in pairwise(codes))
         cache: dict[str, float] = {}
@@ -62,11 +62,17 @@ class Distance:
         for hay in candidates:
             held, adjacent = marks[hay]
             missing = letters & ~held
-            if missing and missing.bit_count() + sum(bool(bit & missing) for bit in repeats) > self.most:
-                continue
+            if missing:
+                count = missing.bit_count()
+                if count > self.most or (repeats and count + sum(bool(bit & missing) for bit in repeats) > self.most):
+                    continue
             spoiled = pairs & ~adjacent
-            if spoiled and spoiled.bit_count() + sum(bool(bit & spoiled) for bit in repeated_pairs) > 3 * self.most:
-                continue
+            if spoiled:
+                count = spoiled.bit_count()
+                if count > 3 * self.most or (
+                    repeated_pairs and count + sum(bool(bit & spoiled) for bit in repeated_pairs) > 3 * self.most
+                ):
+                    continue
             best = inf
             for form in hay.split("|"):
                 if form:
@@ -85,9 +91,9 @@ class Distance:
         down = same = before = 0
         distance = size
         shorter = level = longer = inf
+        places = self.places
         for length, char in enumerate(form[: size + most], 1):
-            # The reference indexes the low seven bits of a UTF-16 unit.
-            here = self.places[ord(char) & 127]
+            here = places.get(char, 0)
             swapped = ((~same & here) << 1) & before
             same = (((here & up) + up) ^ up) | here | down | swapped
             more = down | ~(same | up)

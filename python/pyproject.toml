@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dokokana"
-version = "0.1.0"
+version = "0.1.1"
 description = "Dokokana どこかな finds Japanese names in a list by kanji, kana or romaji, while typing and with typing mistakes. No dependencies."
 readme = "README.md"
 license = "MIT"
