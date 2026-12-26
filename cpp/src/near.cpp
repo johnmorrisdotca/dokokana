@@ -10,7 +10,7 @@ class Units {
     explicit Units(std::string_view text) : text_(text) {}
     bool empty() const { return at_ == text_.size() && !low_; }
     char16_t read() {
-        if (low_) return std::exchange(low_, 0);
+        if (low_) return std::exchange(low_, u'\0');
         const auto byte = static_cast<unsigned char>(text_[at_]);
         if (byte < 128) {
             ++at_;
