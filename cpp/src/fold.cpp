@@ -135,7 +135,8 @@ static std::string as_typed(std::u32string_view text, std::string letters) {
 std::pair<std::string, std::string> both(std::string_view text) {
     const auto written = plain(text);
     auto letters = romanize(written);
-    return {spell(letters, SPELLINGS), as_typed(written, std::move(letters))};
+    auto common = spell(letters, SPELLINGS);
+    return {std::move(common), as_typed(written, std::move(letters))};
 }
 
 Query query(std::string_view text) {
