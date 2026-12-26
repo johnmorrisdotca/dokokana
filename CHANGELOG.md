@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-26
+
+- Typo matching now compares full UTF-16 units. Searching for `abcd` no longer finds `乡bc`.
+- For long queries, the candidate check now uses the same first 31 UTF-16 units as the distance calculation.
+
 ## [0.1.0]
 
 - The matcher: kanji, kana and the common Latin spellings, either name order, half-typed queries and typing mistakes.

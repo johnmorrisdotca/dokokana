@@ -68,7 +68,7 @@ The package is ES modules with types and no dependencies. Vite, webpack and esbu
 
 ```html
 <script type="module">
-  import { createSearch } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/dokokana@0.1.0/dist/index.js";
+  import { createSearch } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/dokokana@0.1.1/dist/index.js";
 </script>
 ```
 

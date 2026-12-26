@@ -628,6 +628,18 @@
   {
    "text": "今岡 真訪",
    "reading": "いまおか まほう"
+  },
+  {
+   "text": "乡bc"
+  },
+  {
+   "text": "乡bcd"
+  },
+  {
+   "text": "ab乡d"
+  },
+  {
+   "text": "qrstuvwxyzefghijklmnopqrstuvwxz"
   }
  ],
  "search": [
@@ -1058,6 +1070,41 @@
   {
    "query": "",
    "found": []
+  },
+  {
+   "query": "abcd",
+   "found": [
+    [
+     22,
+     "typo"
+    ],
+    [
+     23,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "乡bc",
+   "found": []
+  },
+  {
+   "query": "abed",
+   "found": [
+    [
+     23,
+     "typo"
+    ]
+   ]
+  },
+  {
+   "query": "qrstuvwxyzefghijklmnopqrstuvwxyzqwertyqwertyqwerty",
+   "found": [
+    [
+     24,
+     "typo"
+    ]
+   ]
   }
  ]
 }

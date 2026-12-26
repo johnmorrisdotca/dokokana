@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/dokokana",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dokokana どこかな — Japanese name search: find a name however it is typed: kanji, kana or any common Latin spelling, while typing, with typing mistakes. A small matcher, a build step for readings and a React combobox. どう入力しても日本人の名前が見つかる検索。",
   "keywords": [
     "japanese",

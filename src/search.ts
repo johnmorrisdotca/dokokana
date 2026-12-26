@@ -262,8 +262,9 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
         const hay = form(i);
         if (hay) scores[i] = Math.min(scores[i] as number, nearest(made, hay, most));
       };
+      // Only the units compared by nearest can be required to occur in a candidate.
       const pieces = Array.from({ length: count }, (_, k) =>
-        query.slice(Math.floor((k * query.length) / count), Math.floor(((k + 1) * query.length) / count)),
+        query.slice(Math.floor((k * made.size) / count), Math.floor(((k + 1) * made.size) / count)),
       ).filter(Boolean);
       // A piece of one letter is in nearly every name, so there is nothing to skip.
       if (pieces.some((piece) => piece.length < 3)) for (let i = 0; i < prepared.length; i++) look(i);
@@ -344,10 +345,12 @@ export function prepareSearch<T>(items: readonly T[], options: CreateOptions<T>)
     const kinds = new Uint8Array(prepared.length).fill(3);
     for (const form of forms) {
       // Two Latin letters in the middle of a word say too little.
-      const inside = form.length > 2 || !/^[a-z]+$/.test(form) ? 2 : 3;
-      among(folds, form, (i) => {
+      const inside = form.length > 2 || !/^[a-z]+$/.test(form);
+      const prefix = `|${form}`;
+      const whole = `${prefix}|`;
+      among(folds, inside ? form : prefix, (i) => {
         const hay = prepared[i] as string;
-        kinds[i] = Math.min(kinds[i] as number, hay.includes(`|${form}|`) ? 0 : hay.includes(`|${form}`) ? 1 : inside);
+        kinds[i] = Math.min(kinds[i] as number, hay.includes(whole) ? 0 : !inside || hay.includes(prefix) ? 1 : 2);
       });
     }
     for (let i = 0; i < kinds.length; i++) if ((kinds[i] as number) < 3) (tiers[kinds[i] as number] as number[]).push(i);
