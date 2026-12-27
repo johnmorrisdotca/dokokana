@@ -51,6 +51,12 @@ The [Rust crate](rust/README.md) runs on Rust 1.80 or later with no dependencies
 
 [Rust版](rust/README.md)はRust 1.80以降で動作し、ほかのクレートは必要ありません。漢字の名前には読み方を指定します。一致した範囲はバイト、UTF-16のコード単位、文字で取得できます。`cargo add dokokana` で追加できます。
 
+## C++ / C++版
+
+The [C++ matcher](cpp/README.md) uses C++17 and the standard library. Supply readings for kanji names and link `dokokana::dokokana` with CMake.
+
+[C++版](cpp/README.md)はC++17と標準ライブラリだけで動作します。漢字の名前には読み方を指定し、CMakeで `dokokana::dokokana` をリンクします。
+
 ## React
 
 ```tsx

@@ -1,0 +1,53 @@
+name: C++
+on:
+  push:
+    branches: [main]
+    paths: [cpp/**, src/rules.ts, scripts/rust-*, test/cases.json, rust/tests/fixtures.mjs, python/tests/random.json.gz, .github/workflows/cpp.yml]
+  pull_request:
+    paths: [cpp/**, src/rules.ts, scripts/rust-*, test/cases.json, rust/tests/fixtures.mjs, python/tests/random.json.gz, .github/workflows/cpp.yml]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  cpp:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          allow-prereleases: true
+      - run: cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Release -DDOKOKANA_BENCHMARK=ON
+      - run: cmake --build build --config Release --parallel 8
+      - run: ctest --test-dir build --build-config Release --output-on-failure
+      - run: cmake --install build --config Release --prefix installed
+      - run: cmake -S cpp/test/package -B other -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/installed"
+      - run: cmake --build other --config Release --parallel 8
+      - run: ctest --test-dir other --build-config Release --output-on-failure
+  sanitizers:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+          allow-prereleases: true
+      - run: sh cpp/test/sanitize.sh "$RUNNER_TEMP/sanitized"
