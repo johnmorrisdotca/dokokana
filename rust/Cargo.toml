@@ -1,0 +1,25 @@
+[package]
+name = "dokokana"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Dokokana どこかな — Find Japanese names by kanji, kana or romaji, while typing and with typing mistakes. 日本人の名前を漢字、かな、ローマ字で検索。"
+license = "MIT"
+authors = ["John Morris"]
+repository = "https://github.com/johnmorrisdotca/dokokana"
+homepage = "https://johnmorrisdotca.github.io/dokokana/"
+readme = "README.md"
+keywords = ["japanese", "romaji", "kana", "fuzzy-search", "unicode"]
+categories = ["text-processing", "localization"]
+include = ["src/**/*.rs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
