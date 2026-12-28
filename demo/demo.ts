@@ -136,7 +136,6 @@ function drawTable(): void {
     ...all.map((one) => {
       const button = make("button", say(NAMES[one.id] as Key));
       button.type = "button";
-      button.className = "fam-button";
       button.setAttribute("aria-pressed", String(one.id === chosenTable));
       button.addEventListener("click", () => {
         chosenTable = one.id;
@@ -162,37 +161,9 @@ function drawTable(): void {
   $("table").replaceChildren(element);
 }
 
-// ---- Tabs and language ----
-
-const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-function show(tab: HTMLButtonElement): void {
-  for (const one of tabs) {
-    one.setAttribute("aria-selected", String(one === tab));
-    one.tabIndex = one === tab ? 0 : -1;
-    $(one.getAttribute("aria-controls") as string).hidden = one !== tab;
-  }
-}
-for (const [at, tab] of tabs.entries()) {
-  tab.addEventListener("click", () => {
-    show(tab);
-    history.replaceState(history.state, "", `#${tab.getAttribute("aria-controls")}`);
-  });
-  tab.addEventListener("keydown", (event) => {
-    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    if (!step) return;
-    const next = tabs[(at + step + tabs.length) % tabs.length] as HTMLButtonElement;
-    next.focus();
-    next.click();
-  });
-}
-const fromAddress = () => show(tabs.find((tab) => `#${tab.getAttribute("aria-controls")}` === location.hash) ?? (tabs[0] as HTMLButtonElement));
-addEventListener("hashchange", fromAddress);
-
 function speak(): void {
-  for (const node of document.querySelectorAll<HTMLElement>("[data-say]")) node.textContent = say(node.dataset["say"] as Key);
-  for (const node of document.querySelectorAll<HTMLElement>("[data-say-label]")) node.setAttribute("aria-label", say(node.dataset["sayLabel"] as Key));
   const folder = language() === "ja" ? "ja/" : "";
-  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-docs]")) link.href = `docs/${folder}`;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('header a[data-say="docs"]')) link.href = `docs/${folder}`;
   for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-guide]")) link.href = `docs/${folder}guides/${link.dataset["guide"]}.html`;
   document.title = say("title");
   $("measured").textContent = say("measured")
@@ -201,9 +172,10 @@ function speak(): void {
   drawBox();
   drawTable();
 }
-new MutationObserver(speak).observe(document.documentElement, { attributeFilter: ["lang"] });
+
 
 input.value = "tanka";
-fromAddress();
+declare function familyLanguage(options: { id: string; words: typeof WORDS; onChange: () => void }): void;
+familyLanguage({ id: "dokokana", words: WORDS, onChange: speak });
 speak();
 draw();

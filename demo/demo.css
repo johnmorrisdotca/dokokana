@@ -25,18 +25,14 @@
   width: 100%;
   font-size: 1.2rem;
 }
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 10px 0;
+fieldset.fam-actions,
+fieldset.fam-seg {
+  min-width: 0;
   border: 0;
-  padding: 0;
+  margin: 10px 0;
 }
-button {
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
+fieldset.fam-actions {
+  padding: 0;
 }
 .columns {
   display: grid;
@@ -66,7 +62,7 @@ button {
   padding: 6px 0;
   border-top: 1px solid var(--rule);
 }
-.name {
+.people .name {
   display: block;
   font-size: 1.2rem;
 }
@@ -125,6 +121,7 @@ mark {
 }
 table {
   border-collapse: collapse;
+  min-width: 36rem;
   width: 100%;
   font-size: 0.92rem;
 }
@@ -139,9 +136,6 @@ td.number {
   text-align: right;
   white-space: nowrap;
 }
-footer {
-  padding-bottom: 12px;
-}
 @media (max-width: 480px) {
   .columns {
     gap: 6px;
@@ -149,7 +143,7 @@ footer {
   .column {
     padding: 8px;
   }
-  .name {
+  .people .name {
     font-size: 1.05rem;
   }
 }

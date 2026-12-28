@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Dokokana in your work, please cite it as below."
 title: "Dokokana"
 type: software
-version: 0.1.1
+version: 0.1.2
 authors:
   - family-names: Morris
     given-names: John

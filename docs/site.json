@@ -11,6 +11,11 @@
     "en": "Dokokana (どこかな) means \"I wonder where it is\".",
     "ja": "Dokokana（どこかな）は、探しものをするときの言葉です。"
   },
+  "credits": {
+    "en": "Names from Nanori (Wikidata, CC0). Automatic readings: Nanori and Kirimoji.",
+    "ja": "名前：Nanori（Wikidata、CC0）。自動の読み方：NanoriとKirimoji。",
+    "href": "licences.txt"
+  },
   "entries": {
     ".": { "en": "The matcher", "ja": "照合" },
     "./build": { "en": "Readings", "ja": "読み方" },

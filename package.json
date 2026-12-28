@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/dokokana",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Dokokana どこかな — Japanese name search: find a name however it is typed: kanji, kana or any common Latin spelling, while typing, with typing mistakes. A small matcher, a build step for readings and a React combobox. どう入力しても日本人の名前が見つかる検索。",
   "keywords": [
     "japanese",
@@ -85,7 +85,7 @@
     "lint": "biome lint --error-on-warnings .",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json",
     "cases": "pnpm build && node scripts/port-cases.mjs",
-    "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site",
+    "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site && kazoku-parts site",
     "docs:site": "pnpm build && kazoku-docs-site build && node scripts/ja-titles.mjs",
     "docs:check": "pnpm build && kazoku-docs-site check",
     "dev": "pnpm site && pnpm docs:site && node scripts/dev.mjs",
@@ -112,8 +112,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.20.0",
-    "@johnmorrisdotca/kirimoji": "0.1.1",
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3",
+    "@johnmorrisdotca/kirimoji": "0.1.2",
     "@johnmorrisdotca/nanori": "0.5.0",
     "@playwright/test": "1.64.0",
     "@types/node": "^24.0.0",
@@ -139,9 +139,7 @@
       "iframe": "no embed page to frame",
       "vue": "no Vue component: createSearch returns plain objects that any framework shows",
       "svelte": "no Svelte component: createSearch returns plain objects that any framework shows",
-      "angular": "no Angular component: createSearch returns plain objects that any framework shows",
-      "page-frame": "the demo writes the family demos' header by hand, as Kirimoji's does; the credit line is kazoku-page-credits",
-      "family-files": "the shared styles, parts and docs site come from kazoku-ui, but its family list does not hold this package yet"
+      "angular": "no Angular component: createSearch returns plain objects that any framework shows"
     }
   }
 }
