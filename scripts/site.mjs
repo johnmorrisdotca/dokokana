@@ -1,6 +1,7 @@
 // Builds the demo into ./site: the page, its script, its made-up people, the comparison tables and the licence texts.
 // Run after the library is built (pnpm run build).
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { FAMILY_SCRIPT, familyFooter, familyHeader, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { people } from "@johnmorrisdotca/nanori";
 import { build } from "esbuild";
 import { createReader } from "../dist/build.js";
@@ -8,7 +9,27 @@ import { facts, inLanguage, tables } from "./data.mjs";
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site");
-for (const file of ["index.html", "demo.css"]) cpSync(`demo/${file}`, `site/${file}`);
+cpSync("demo/demo.css", "site/demo.css");
+const id = "dokokana";
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const header = familyHeader({
+  id,
+  links: [
+    { href: "docs/", say: "docs" },
+    { href: "api.html", say: "api" },
+  ],
+}).replace("#the-name", "#dokokana-どこかな");
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
+const page = readFileSync("demo/index.html", "utf8")
+  .replace("<!--family:header-->", () => header)
+  .replace("<!--family:footer-->", () => footer)
+  .replace("<!--family:script-->", () => `<script>${FAMILY_SCRIPT}</script>`);
+writeFileSync("site/index.html", withFamilyTabs(page, {
+    id,
+    own: [{ id: "box", en: "The box", ja: "検索ボックス" }],
+    docs: "docs/",
+    api: "api.html",
+  }));
 writeFileSync(
   "site/tables.json",
   JSON.stringify(Object.fromEntries(["en", "ja"].map((l) => [l, tables.map((t) => ({ id: t.id, ...inLanguage(t, l) }))]))),
